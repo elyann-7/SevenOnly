@@ -1,0 +1,397 @@
+{
+  "_help": "The menu page. Items appear in the order listed here, inside the category whose id matches \"category\". Empty fields (price, image, ingredients) are simply not shown. available:false shows SOLD OUT.",
+  "products": {
+    "title": "OUR MENU",
+    "intro": "Smashed thin, seared hard, stacked high.\nEverything SEVEN, made to obsess.",
+    "categories": [
+      {
+        "id": "beef",
+        "name": "Beef",
+        "layout": "cards",
+        "columns": 2,
+        "visible": true
+      },
+      {
+        "id": "chicken",
+        "name": "Chicken",
+        "layout": "cards",
+        "columns": 3,
+        "visible": true
+      },
+      {
+        "id": "wings",
+        "name": "Wings",
+        "layout": "cards",
+        "columns": 3,
+        "visible": true
+      },
+      {
+        "id": "sides",
+        "name": "Sides",
+        "layout": "cards",
+        "columns": 4,
+        "visible": true
+      },
+      {
+        "id": "sauces",
+        "name": "Sauces",
+        "layout": "cards",
+        "columns": 3,
+        "visible": true
+      },
+      {
+        "id": "sweet",
+        "name": "Sweet",
+        "layout": "cards",
+        "columns": 3,
+        "visible": true
+      },
+      {
+        "id": "kids",
+        "name": "Kids Meal",
+        "layout": "cards",
+        "columns": 3,
+        "visible": true
+      }
+    ],
+    "items": [
+      {
+        "category": "beef",
+        "name": "Classic Burger",
+        "tagline": "",
+        "description": "Juicy smashed beef with melted cheddar, pickles, onion, tomato, fresh lettuce and our Classic sauce.",
+        "ingredients": "",
+        "price": "",
+        "image": "assets/menu-classic-burger.webp",
+        "fit": "cover",
+        "available": true,
+        "visible": true
+      },
+      {
+        "category": "beef",
+        "name": "BBQ Burger",
+        "tagline": "",
+        "description": "Smashed beef with melted cheddar, beef bacon, crispy onions, lettuce and smoky BBQ sauce.",
+        "ingredients": "",
+        "price": "",
+        "image": "assets/menu-bbq-burger.webp",
+        "fit": "cover",
+        "available": true,
+        "visible": true
+      },
+      {
+        "category": "beef",
+        "name": "Truffle Burger",
+        "tagline": "",
+        "description": "Smashed beef with Swiss cheese, sautéed mushrooms, Parmesan, fresh rocca, crispy onions and creamy truffle sauce.",
+        "ingredients": "",
+        "price": "",
+        "image": "assets/menu-truffle-burger.webp",
+        "fit": "cover",
+        "available": true,
+        "visible": true
+      },
+      {
+        "category": "beef",
+        "name": "Spicy Burger",
+        "tagline": "",
+        "description": "Beef smashed with jalapeño, melted cheddar, tangy pickles, lettuce and spicy mayo.",
+        "ingredients": "",
+        "price": "",
+        "image": "assets/menu-spicy-burger.webp",
+        "fit": "cover",
+        "available": true,
+        "visible": true
+      },
+      {
+        "category": "chicken",
+        "name": "Chicken Sandwich",
+        "tagline": "",
+        "description": "Crispy chicken breast with cheddar, tomato, crunchy iceberg and mayo in a buttery toasted bun.",
+        "ingredients": "",
+        "price": "",
+        "image": "assets/menu-chicken-sandwich.webp",
+        "fit": "cover",
+        "available": true,
+        "visible": true
+      },
+      {
+        "category": "chicken",
+        "name": "Chicken Wrap",
+        "tagline": "",
+        "description": "Crispy chicken strips with cheddar, tomato, crunchy iceberg and pepper mayo in a soft tortilla.",
+        "ingredients": "",
+        "price": "",
+        "image": "assets/menu-chicken-wrap.webp",
+        "fit": "cover",
+        "available": true,
+        "visible": true
+      },
+      {
+        "category": "chicken",
+        "name": "Chicken Strips",
+        "tagline": "",
+        "description": "Golden, crunchy strips of tender chicken.",
+        "ingredients": "",
+        "price": "",
+        "image": "assets/menu-chicken-strips.webp",
+        "fit": "cover",
+        "available": true,
+        "visible": true
+      },
+      {
+        "category": "wings",
+        "name": "Sweet Chilli",
+        "tagline": "",
+        "description": "Crispy wings in a sweet, sticky chilli sauce.",
+        "ingredients": "",
+        "price": "",
+        "image": "assets/menu-wings-sweet-chilli.webp",
+        "fit": "cover",
+        "available": true,
+        "visible": true
+      },
+      {
+        "category": "wings",
+        "name": "BBQ",
+        "tagline": "",
+        "description": "Crispy wings in a smoky BBQ sauce.",
+        "ingredients": "",
+        "price": "",
+        "image": "assets/menu-wings-bbq.webp",
+        "fit": "cover",
+        "available": true,
+        "visible": true
+      },
+      {
+        "category": "wings",
+        "name": "Honey Mustard",
+        "tagline": "",
+        "description": "Crispy wings in a sweet and tangy honey mustard sauce.",
+        "ingredients": "",
+        "price": "",
+        "image": "assets/menu-wings-honey-mustard.webp",
+        "fit": "cover",
+        "available": true,
+        "visible": true
+      },
+      {
+        "category": "sides",
+        "name": "Fries",
+        "tagline": "",
+        "description": "Golden, crispy and served hot.",
+        "ingredients": "",
+        "price": "",
+        "image": "assets/menu-fries.webp",
+        "fit": "cover",
+        "available": true,
+        "visible": true
+      },
+      {
+        "category": "sides",
+        "name": "Dipper Fries",
+        "tagline": "",
+        "description": "Curved, golden potatoes made for dipping.",
+        "ingredients": "",
+        "price": "",
+        "image": "assets/menu-dipper-fries.webp",
+        "fit": "cover",
+        "available": true,
+        "visible": true
+      },
+      {
+        "category": "sides",
+        "name": "Onion Rings",
+        "tagline": "",
+        "description": "Sweet onion in a crunchy golden coating.",
+        "ingredients": "",
+        "price": "",
+        "image": "assets/menu-onion-rings.webp",
+        "fit": "cover",
+        "available": true,
+        "visible": true
+      },
+      {
+        "category": "sides",
+        "name": "Mozzarella",
+        "tagline": "",
+        "description": "Crispy outside, warm and melty inside.",
+        "ingredients": "",
+        "price": "",
+        "image": "assets/menu-mozzarella.webp",
+        "fit": "cover",
+        "available": true,
+        "visible": true
+      },
+      {
+        "category": "sauces",
+        "name": "BBQ",
+        "tagline": "",
+        "description": "Dark, smoky and sweet.",
+        "ingredients": "",
+        "price": "",
+        "image": "assets/menu-sauce-bbq.webp",
+        "fit": "cover",
+        "available": true,
+        "visible": true
+      },
+      {
+        "category": "sauces",
+        "name": "Honey Mustard",
+        "tagline": "",
+        "description": "Sweet, tangy and smooth.",
+        "ingredients": "",
+        "price": "",
+        "image": "assets/menu-sauce-honey-mustard.webp",
+        "fit": "cover",
+        "available": true,
+        "visible": true
+      },
+      {
+        "category": "sauces",
+        "name": "Garlic Mayo",
+        "tagline": "",
+        "description": "Creamy, garlicky and smooth.",
+        "ingredients": "",
+        "price": "",
+        "image": "assets/menu-sauce-garlic-mayo.webp",
+        "fit": "cover",
+        "available": true,
+        "visible": true
+      },
+      {
+        "category": "sauces",
+        "name": "Spicy Mayo",
+        "tagline": "",
+        "description": "Creamy, with a spicy kick.",
+        "ingredients": "",
+        "price": "",
+        "image": "assets/menu-sauce-spicy-mayo.webp",
+        "fit": "cover",
+        "available": true,
+        "visible": true
+      },
+      {
+        "category": "sauces",
+        "name": "Ranch",
+        "tagline": "",
+        "description": "Cool, creamy and herby.",
+        "ingredients": "",
+        "price": "",
+        "image": "assets/menu-sauce-ranch.webp",
+        "fit": "cover",
+        "available": true,
+        "visible": true
+      },
+      {
+        "category": "sweet",
+        "name": "Sevenkies on Ice Cream",
+        "tagline": "",
+        "description": "Warm, melty chocolate Sevenkies on cold vanilla ice cream. Hot, cold and sweet in every bite.",
+        "ingredients": "",
+        "price": "",
+        "image": "assets/menu-sevenkies-on-ice-cream.webp",
+        "fit": "cover",
+        "available": true,
+        "visible": true
+      },
+      {
+        "category": "sweet",
+        "name": "Sevenkies",
+        "tagline": "",
+        "description": "Warm, melty and chocolatey, rich and sweet.",
+        "ingredients": "",
+        "price": "",
+        "image": "assets/menu-sevenkies.webp",
+        "fit": "cover",
+        "available": true,
+        "visible": true
+      },
+      {
+        "category": "sweet",
+        "name": "Ice Cream",
+        "tagline": "",
+        "description": "Smooth, cold and creamy.",
+        "ingredients": "",
+        "price": "",
+        "image": "assets/menu-ice-cream.webp",
+        "fit": "cover",
+        "available": true,
+        "visible": true
+      },
+      {
+        "category": "sweet",
+        "name": "Vanilla Shake",
+        "tagline": "",
+        "description": "Cold, creamy vanilla.",
+        "ingredients": "",
+        "price": "",
+        "image": "assets/menu-vanilla-shake.webp",
+        "fit": "cover",
+        "available": true,
+        "visible": true
+      },
+      {
+        "category": "sweet",
+        "name": "Lotus Shake",
+        "tagline": "",
+        "description": "Creamy, with caramelised Lotus biscuit.",
+        "ingredients": "",
+        "price": "",
+        "image": "assets/menu-lotus-shake.webp",
+        "fit": "cover",
+        "available": true,
+        "visible": true
+      },
+      {
+        "category": "sweet",
+        "name": "Oreo Shake",
+        "tagline": "",
+        "description": "Creamy, with crushed Oreo.",
+        "ingredients": "",
+        "price": "",
+        "image": "assets/menu-oreo-shake.webp",
+        "fit": "cover",
+        "available": true,
+        "visible": true
+      },
+      {
+        "category": "kids",
+        "name": "Beef Meal",
+        "tagline": "",
+        "description": "Little smashed beef burger with melted cheddar, lettuce and ketchup, plus SunQuick or Coca-Cola and a SEVEN toy.",
+        "ingredients": "",
+        "price": "",
+        "image": "assets/menu-kids-beef-meal.webp",
+        "fit": "cover",
+        "available": true,
+        "visible": true
+      },
+      {
+        "category": "kids",
+        "name": "Chicken Meal",
+        "tagline": "",
+        "description": "Little crispy chicken sandwich with cheddar and mayo, plus SunQuick or Coca-Cola and a SEVEN toy.",
+        "ingredients": "",
+        "price": "",
+        "image": "assets/menu-kids-chicken-meal.webp",
+        "fit": "cover",
+        "available": true,
+        "visible": true
+      },
+      {
+        "category": "kids",
+        "name": "Strips Meal",
+        "tagline": "",
+        "description": "Crunchy chicken strips, plus SunQuick or Coca-Cola and a SEVEN toy.",
+        "ingredients": "",
+        "price": "",
+        "image": "assets/menu-kids-strips-meal.webp",
+        "fit": "cover",
+        "available": true,
+        "visible": true
+      }
+    ],
+    "showIndex": false
+  }
+}
