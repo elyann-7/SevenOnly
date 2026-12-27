@@ -741,3 +741,8 @@ html[lang="ckb"] .sheet__ingredients h3, html[lang="ar"] .sheet__ingredients h3 
 .card__media, .sheet__media { aspect-ratio: 4 / 3; background: #f3f3f3; }
 .card__media img.is-photo, .sheet__media img.is-photo { object-fit: cover; scale: 1.1; }
 .sheet__media { overflow: hidden; }
+
+.banner :is(.banner__track, .banner__slide) { touch-action: pan-y; }
+.welcome__video::-webkit-media-controls, .welcome__video::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none; }
+.welcome__video { transition: none; }
+.welcome > picture { position: absolute; inset: 0; }

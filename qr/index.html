@@ -14,15 +14,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="menu.css?v=1">
+  <link rel="stylesheet" href="menu.css?v=2">
 </head>
 <body class="is-welcome">
   <a class="skip-link" href="#menu-main">Skip to menu</a>
 
   <!-- 1. Welcome screen -->
   <section class="welcome" id="welcome" aria-label="SEVEN welcome">
-    <img class="welcome__poster" alt="" aria-hidden="true">
-    <video class="welcome__video" playsinline webkit-playsinline muted autoplay preload="auto" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"></video>
+    <picture><source srcset="../assets/hero-still-wide.webp" media="(orientation: landscape)"><img class="welcome__poster" src="../assets/hero-still-phone.webp" alt="" aria-hidden="true" fetchpriority="high"></picture>
+    <video class="welcome__video" playsinline webkit-playsinline muted autoplay loop preload="auto" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"><source src="menu-film-wide.mp4" type="video/mp4" media="(orientation: landscape)"><source src="menu-film-phone.mp4" type="video/mp4"></video>
     <div class="welcome__shade" aria-hidden="true"></div>
 
     <div class="welcome__top">
@@ -97,8 +97,8 @@
 
   <div class="preview-badge" id="preview-badge" hidden></div>
 
-  <script src="menu-data.js?v=1"></script>
-  <script src="menu-content.js?v=1"></script>
-  <script src="menu.js?v=1"></script>
+  <script src="menu-data.js?v=2"></script>
+  <script src="menu-content.js?v=2"></script>
+  <script src="menu.js?v=2"></script>
 </body>
 </html>

@@ -89,8 +89,7 @@
     el.welcomeLogo.src = M.safeMedia(content.brand.logoWhite) || M.safeMedia(content.brand.logo);
     const wide = matchMedia('(orientation: landscape)').matches;
     const poster = M.safeMedia((wide && content.welcome.posterWide) || content.welcome.poster);
-    if (poster) { el.poster.src = poster; el.poster.hidden = false; } else el.poster.hidden = true;
-    el.video.poster = poster;
+    if (poster) { if (!el.poster.dataset.moving && el.poster.getAttribute('src') !== poster) el.poster.src = poster; el.poster.hidden = false; } else el.poster.hidden = true;
     el.headline.textContent = T(content.welcome.headline) || 'I AM\nOBSESSED';
     el.cta.textContent = T(content.welcome.buttonText) || L('viewMenu');
     // Header
@@ -122,6 +121,8 @@
     const list = Array.isArray(b.photos) ? b.photos.filter((p) => p && p.visible !== false && M.safeMedia(p.image)).map((p) => M.safeMedia(p.image)) : [];
     return list;
   };
+  // The small line under the title shows only in languages that have one (Kurdish and Arabic have none).
+  const bannerSub = (b) => (b.text && typeof b.text === 'object' ? String(b.text[lang] || '').trim() : b.text || '');
   const bannerHTML = () => {
     const b = content.banner;
     if (!b || b.visible === false) return '';
@@ -131,7 +132,7 @@
       ? photos.concat(many ? [photos[0]] : []).map((src, i) => `<div class="banner__slide"${i >= photos.length ? ' aria-hidden="true"' : ''}><img src="${esc(src)}" alt="" decoding="async" draggable="false"${i === 0 ? ' fetchpriority="high"' : ''}></div>`).join('')
       : `<div class="banner__slide banner__slide--empty" aria-hidden="true"><span class="banner__bars"><i></i><i></i><i></i><i></i></span></div>`;
     const dots = many ? `<div class="banner__dots" aria-hidden="true">${photos.map((_, i) => `<i${i === 0 ? ' class="is-on"' : ''}></i>`).join('')}</div>` : '';
-    return `<figure class="banner${photos.length ? '' : ' is-empty'}${many ? ' is-slider' : ''}" data-reveal><div class="banner__track">${slides}</div><figcaption class="banner__text">${T(b.title) ? `<h2 class="banner__title">${esc(T(b.title))}</h2>` : ''}${T(b.text) ? `<p class="banner__sub">${esc(T(b.text))}</p>` : ''}</figcaption>${dots}</figure>`;
+    return `<figure class="banner${photos.length ? '' : ' is-empty'}${many ? ' is-slider' : ''}" data-reveal><div class="banner__track">${slides}</div><figcaption class="banner__text">${T(b.title) ? `<h2 class="banner__title">${esc(T(b.title))}</h2>` : ''}${bannerSub(b) ? `<p class="banner__sub">${esc(bannerSub(b))}</p>` : ''}</figcaption>${dots}</figure>`;
   };
   let stopBanner = () => {};
   const startBanner = () => {
@@ -141,7 +142,7 @@
     const track = $('.banner__track', fig);
     const dots = $$('.banner__dots i', fig);
     const count = dots.length;                 // real photos; the track also has a copy of the first one at the end
-    const delay = Math.max(2, Math.min(15, Number((content.banner || {}).seconds) || 2)) * 1000;
+    const delay = Math.max(1, Math.min(15, Number((content.banner || {}).seconds) || 1)) * 1000;
     let index = 0, timer = 0, visible = true, dragging = false, startX = 0, startY = 0, dx = 0, width = 1, axis = '';
     const set = (i, animate = true) => {
       index = i;
@@ -149,7 +150,8 @@
       track.style.transform = `translate3d(${-i * 100}%, 0, 0)`;
       dots.forEach((d, k) => d.classList.toggle('is-on', k === ((i % count) + count) % count));
     };
-    const next = () => set(index + 1);
+    // The timer after each slide is a safety net, so the slider can never stay stuck.
+    const next = () => { set(index + 1); clearTimeout(timer); timer = setTimeout(() => { if (index >= count) set(0, false); schedule(); }, 1100); };
     const schedule = () => {
       clearTimeout(timer);
       if (!visible || dragging || document.hidden || reduceMotion.matches) return;
@@ -196,7 +198,7 @@
     fig.addEventListener('pointermove', move);
     fig.addEventListener('pointerup', up);
     fig.addEventListener('pointercancel', up);
-    fig.addEventListener('lostpointercapture', up);
+    fig.addEventListener('lostpointercapture', (e) => { if (e.target === fig) up(); });   // not the browser's own hand-over at the start of a swipe
     // Pause when off screen or when the tab is hidden.
     const io = 'IntersectionObserver' in window ? new IntersectionObserver(([en]) => { visible = en.isIntersecting; schedule(); }, { threshold: 0.25 }) : null;
     io?.observe(fig);
@@ -544,20 +546,50 @@
     el.welcome.classList.add('is-ready');
     el.cta.tabIndex = 0;
   };
+  // The film starts in index.html itself, so it is already moving when this code arrives.
+  const onWelcome = () => document.body.classList.contains('is-welcome');
+  let filmPending = false, filmBlocked = () => {};
+  const playFilm = () => {
+    const v = el.video;
+    if (document.hidden || filmPending || !v.paused || !onWelcome()) return;
+    v.muted = v.defaultMuted = true; v.loop = true;
+    filmPending = true;
+    Promise.resolve(v.play()).catch((err) => { if (err && err.name === 'NotAllowedError') filmBlocked(); }).finally(() => { filmPending = false; });
+  };
   const startIntro = () => {
     const v = el.video;
     const wide = matchMedia('(orientation: landscape)').matches;   // laptops and TVs get the wide film
     const src = M.safeMedia((wide && content.welcome.videoWide) || content.welcome.video, { images: false });
     requestAnimationFrame(() => el.welcome.classList.add('is-started'));
-    // The countdown starts the moment the menu opens (not when the video starts), so the
-    // button is always on screen after 5 seconds, even on a slow connection.
-    startCountdown();
-    if (!src || reduceMotion.matches) return;
-    v.muted = true; v.defaultMuted = true; v.setAttribute('muted', ''); v.loop = true;
-    v.addEventListener('playing', () => el.welcome.classList.add('is-playing'), { once: true });
-    v.src = src;
-    const p = v.play();
-    if (p && p.catch) p.catch(() => {});   // autoplay blocked: the poster shows, same timing
+    let counting = false;
+    const count = () => { if (!counting) { counting = true; startCountdown(); } };
+    // A phone in battery-saver mode refuses every video: it gets the film as a moving picture.
+    filmBlocked = () => {
+      if (wide) { count(); return; }
+      if (el.poster.dataset.moving) return;
+      el.poster.dataset.moving = '1';
+      const picture = new Image();
+      picture.onload = () => { el.poster.src = picture.src; count(); };
+      picture.src = '../hero-moving-phone.webp';
+    };
+    const moving = () => { if (!v.paused && v.currentTime > 0.05) { el.welcome.classList.add('is-playing'); count(); } };
+    ['playing', 'timeupdate'].forEach((n) => v.addEventListener(n, moving));
+    ['loadeddata', 'canplay'].forEach((n) => v.addEventListener(n, playFilm));
+    ['touchstart', 'touchend', 'pointerdown'].forEach((n) => addEventListener(n, playFilm, { capture: true, passive: true }));
+    document.addEventListener('visibilitychange', playFilm);
+    addEventListener('pageshow', playFilm);
+    // Whatever stops the film on the welcome screen, it goes on again within a second.
+    let last = -1, still = 0;
+    setInterval(() => {
+      if (document.hidden || !onWelcome()) return;
+      if (v.paused) { playFilm(); return; }
+      still = v.currentTime === last ? still + 1 : 0; last = v.currentTime;
+      if (still >= 3 && v.readyState >= 3) { still = 0; v.pause(); playFilm(); }
+    }, 700);
+    if (src && new URL(src, location.href).href !== (v.currentSrc || new URL(src, location.href).href)) { v.src = src; }
+    moving(); playFilm();
+    // The five seconds run over the moving film; on very slow internet they start after 2 s anyway.
+    setTimeout(count, 2000);
   };
 
   const enterMenu = ({ instant = false, push = true } = {}) => {
@@ -580,6 +612,7 @@
     el.app.setAttribute('aria-hidden', 'true');
     document.body.classList.add('is-welcome');
     nextFrame(() => el.welcome.classList.remove('is-leaving'));
+    playFilm();   // coming back with the phone's back button
     el.cta.focus({ preventScroll: true });
   };
   el.cta.addEventListener('click', () => enterMenu());

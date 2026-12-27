@@ -8,8 +8,8 @@ window.SEVEN_MENU_PUBLISHED = {
     "logoWhite": "seven-logo-white.png"
   },
   "welcome": {
-    "video": "../assets/hero-seven-phone.mp4",
-    "videoWide": "../assets/hero-seven-wide.mp4",
+    "video": "menu-film-phone.mp4",
+    "videoWide": "menu-film-wide.mp4",
     "poster": "../assets/hero-still-phone.webp",
     "posterWide": "../assets/hero-still-wide.webp"
   },
@@ -19,6 +19,7 @@ window.SEVEN_MENU_PUBLISHED = {
     "showLanguages": true
   },
   "banner": {
+    "seconds": 1,
     "photos": [
       {
         "image": "../assets/slide-truffle-spatula.webp",
@@ -817,7 +818,7 @@ window.SEVEN_MENU_PUBLISHED = {
     },
     {
       "id": "kids-meal",
-      "icon": "star",
+      "icon": "bear",
       "visible": true,
       "name": {
         "en": "Kids Meal",
@@ -908,7 +909,7 @@ window.SEVEN_MENU_PUBLISHED = {
     },
     {
       "id": "extra",
-      "icon": "plate",
+      "icon": "plus",
       "visible": true,
       "name": {
         "en": "Extra",
