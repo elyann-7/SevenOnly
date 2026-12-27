@@ -268,7 +268,8 @@ if (gallery && galleryTrack && gallerySlides.length > 1) {
   const schedule = () => {
     stop();
     if (document.hidden || !inView || dragging) return;
-    const delay = Math.max(1000, Number(window.SEVEN_CONFIG?.get().gallery?.delay) || 2000);
+    // Each photo rests this long after its 0.8 s glide.
+    const delay = 800 + Math.max(500, Number(window.SEVEN_CONFIG?.get().gallery?.delay) || 1000);
     timer = window.setTimeout(() => { goTo(index + 1); schedule(); }, delay);
   };
 
@@ -295,7 +296,7 @@ if (gallery && galleryTrack && gallerySlides.length > 1) {
   let startX = 0; let startY = 0; let startTime = 0; let pointerId = null; let axis = null;
   galleryTrack.addEventListener('pointerdown', (event) => {
     if (event.pointerType === 'mouse' && event.button !== 0) return;
-    settle();
+    settle(); stop();
     pointerId = event.pointerId; startX = event.clientX; startY = event.clientY; startTime = performance.now(); axis = null;
   });
   galleryTrack.addEventListener('pointermove', (event) => {
@@ -304,14 +305,14 @@ if (gallery && galleryTrack && gallerySlides.length > 1) {
     if (!axis && Math.hypot(dx, dy) > 8) {
       axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
       if (axis === 'x') { dragging = true; stop(); galleryTrack.classList.add('is-dragging'); galleryTrack.setPointerCapture(pointerId); }
-      else pointerId = null;
+      else { pointerId = null; schedule(); }
     }
     if (axis === 'x') { dragOffset = dx; paint(false); }
   });
   const release = (event) => {
     if (event.pointerId !== pointerId) return;
     pointerId = null;
-    if (axis !== 'x') return;
+    if (axis !== 'x') { schedule(); return; }
     const width = gallery.clientWidth; const elapsed = performance.now() - startTime;
     const moved = dragOffset * GALLERY_DIRECTION;
     const flick = Math.abs(dragOffset) > 30 && elapsed < 280;

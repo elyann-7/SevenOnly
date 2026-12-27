@@ -287,7 +287,7 @@ window.sevenOnLoad = (fn) => {
       if (still) {
         still.hidden = !stillWide;
         const img = still.querySelector('img'); const tallSrc = still.querySelector('source');
-        if (stillTall && tallSrc.getAttribute('srcset') !== stillTall) tallSrc.srcset = stillTall;
+        if (stillTall && !video.closest('.hero').dataset.picture && tallSrc.getAttribute('srcset') !== stillTall) tallSrc.srcset = stillTall;
         if (stillWide && img.getAttribute('src') !== stillWide) img.src = stillWide;
       }
       // A wide film on a phone keeps the 4:5 opening, so its sides are not cut off so much.

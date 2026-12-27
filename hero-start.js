@@ -1,79 +1,81 @@
-/* Opening film: runs as soon as the browser reaches it, without waiting for the rest of the page. */
-// Start muted playback immediately and retry after browser/user lifecycle events.
+/* SEVEN — opening film. Starts as soon as the browser reaches it and never waits for the rest of the page.
+   The film is a real, visible <video> (phones refuse to start a hidden one until the screen is touched).
+   It already plays behind the seven loading lines, so it is moving the moment they finish. */
 (() => {
   const video = document.querySelector('.hero video');
   if (!video) return;
   const hero = video.closest('.hero');
-  const canvas = hero.querySelector('.hero__canvas');
-  const context = canvas?.getContext('2d', { alpha: false });
-  let framePending = false;
-  // While the loading lines are on screen the film loads and waits at its first frame.
   const root = document.documentElement;
-  let holding = root.classList.contains('has-intro') && !root.classList.contains('intro-done');
-  let primed = false;
-  const tellReady = () => {
-    if (holding && primed && !video.seeking && video.readyState >= 3) document.dispatchEvent(new CustomEvent('seven:film-ready'));
-  };
-  const drawFrame = () => {
-    framePending = false;
-    if (context && video.readyState >= 2) {
-      if (canvas.width !== video.videoWidth || canvas.height !== video.videoHeight) {
-        canvas.width = video.videoWidth;
-        canvas.height = video.videoHeight;
-      }
-      context.drawImage(video, 0, 0, canvas.width, canvas.height);
-      // Only now is there a real picture behind the still, so the still can go: never a black moment.
-      if (!holding && !video.paused && video.currentTime > 0) hero.classList.add('is-video-playing');
-    }
-    if (!video.paused && !video.ended && !document.hidden) scheduleFrame();
-  };
-  const scheduleFrame = () => {
-    if (framePending) return;
-    framePending = true;
-    if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(drawFrame);
-    else requestAnimationFrame(drawFrame);
-  };
-  video.addEventListener('loadeddata', drawFrame);
-  video.addEventListener('playing', scheduleFrame);
-  document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && !video.paused) scheduleFrame();
-  });
+  const intro = root.classList.contains('has-intro') && !root.classList.contains('intro-done');
   let pending = false;
-  const hide = () => hero.classList.remove('is-video-playing');
+  let told = !intro;
+  const tellReady = () => { if (!told) { told = true; document.dispatchEvent(new CustomEvent('seven:film-ready')); } };
+  const upright = () => window.matchMedia('(orientation: portrait)').matches;
+
+  // A phone in Low Power Mode or data saver refuses every video until it is touched.
+  // It gets the same film as a moving picture, which such phones do allow.
+  const movingPicture = () => {
+    if (hero.dataset.picture) return;
+    hero.dataset.picture = '1';
+    const tall = hero.querySelector('.hero__still source');
+    if (!upright() || !tall) { tellReady(); return; }
+    const picture = new Image();
+    picture.onload = () => { tall.srcset = picture.src; tellReady(); };
+    picture.onerror = tellReady;
+    picture.src = 'hero-moving-phone.webp';
+  };
+
   const play = () => {
-    if (document.hidden || pending || !video.paused || (holding && primed)) return;
+    if (document.hidden || pending || !video.paused) return;
     video.muted = video.defaultMuted = true;
-    video.loop = video.autoplay = video.playsInline = true;
+    video.loop = video.playsInline = true;
     video.controls = false;
-    video.removeAttribute('controls');
     pending = true;
     try {
-      Promise.resolve(video.play()).catch(hide).finally(() => { pending = false; });
-    } catch (_) { pending = false; hide(); }
+      Promise.resolve(video.play())
+        .catch((error) => { if (error && error.name === 'NotAllowedError') movingPicture(); })
+        .finally(() => { pending = false; });
+    } catch (_) { pending = false; }
   };
-  ['emptied', 'error'].forEach((event) => video.addEventListener(event, hide));
-  ['loadeddata', 'canplay'].forEach((event) => video.addEventListener(event, play));
-  ['touchend', 'pointerdown', 'click', 'keydown'].forEach((event) =>
+
+  // Loaded a few seconds ahead = it will not stop to load once it is on screen.
+  const ahead = () => {
+    const t = video.currentTime;
+    for (let i = 0; i < video.buffered.length; i += 1) if (video.buffered.start(i) <= t + 0.1 && video.buffered.end(i) > t) return video.buffered.end(i) - t;
+    return 0;
+  };
+  const check = () => {
+    if (!video.paused && video.currentTime > 0.05) {
+      hero.classList.add('is-video-playing');       // real moving frames: the still picture can go
+      if (ahead() >= 1.5 || video.readyState >= 4) tellReady();
+    }
+  };
+  ['playing', 'timeupdate', 'progress', 'canplaythrough'].forEach((event) => video.addEventListener(event, check));
+  ['emptied', 'error'].forEach((event) => video.addEventListener(event, () => hero.classList.remove('is-video-playing')));
+  ['loadedmetadata', 'loadeddata', 'canplay'].forEach((event) => video.addEventListener(event, play));
+  ['touchstart', 'touchend', 'pointerdown', 'click', 'keydown'].forEach((event) =>
     window.addEventListener(event, play, { capture: true, passive: true }));
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) play(); });
+  document.addEventListener('visibilitychange', play);
+  document.addEventListener('seven:intro-done', play);
   window.addEventListener('pageshow', play);
-  if (holding) {
-    // Playing for an instant makes phones load the film; then back to the start until the lines are done.
-    const prime = () => {
-      if (!holding || primed) return;
-      primed = true;
-      video.pause();
-      video.currentTime = 0;
-      tellReady();
-    };
-    video.addEventListener('playing', prime);
-    if (!video.paused && video.readyState >= 3) prime();
-    ['seeked', 'canplay', 'canplaythrough'].forEach((event) => video.addEventListener(event, tellReady));
-    // A phone that refuses to play by itself (battery saver) must not keep the lines waiting.
-    video.addEventListener('canplay', () => window.setTimeout(() => { if (holding && !primed) { primed = true; tellReady(); } }, 700), { once: true });
-    document.addEventListener('seven:intro-done', () => { holding = false; pending = false; play(); }, { once: true });
-  }
+
+  // Safety: whatever stops the film while it is on screen, it goes on again within a second.
+  let last = -1; let still = 0;
+  window.setInterval(() => {
+    if (document.hidden) return;
+    const box = hero.getBoundingClientRect();
+    if (box.bottom <= 0 || box.top >= window.innerHeight) return;
+    if (video.paused) { play(); return; }
+    still = video.currentTime === last ? still + 1 : 0;
+    last = video.currentTime;
+    if (still >= 3 && video.readyState >= 3) { still = 0; video.pause(); play(); }
+  }, 700);
+
   play();
-  // The film goes first: photos further down the page wait until it is moving (or 4 s at most).
-  window.sevenFilmReady = new Promise((done) => { video.addEventListener('playing', done, { once: true }); window.setTimeout(done, 4000); });
+  // The film goes first: photos further down the page wait until it is well loaded (or 9 s at most).
+  window.sevenFilmReady = new Promise((done) => {
+    const enough = () => { if (ahead() >= 8 || (video.duration && ahead() + video.currentTime >= video.duration - 0.5)) done(); };
+    ['progress', 'timeupdate'].forEach((event) => video.addEventListener(event, enough));
+    window.setTimeout(done, 9000);
+  });
 })();

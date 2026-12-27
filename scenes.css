@@ -975,3 +975,11 @@ html[data-screen] .hero :is(.hero__canvas, .hero__poster) { transform: none !imp
 /* The title and button fade in only when finished (right font and size); the film is on screen before them. */
 html:not(.hero-in) .hero :is(.hero-text, .hero-aside) { opacity: 0; animation: hero-words-fallback .01s 5s forwards; }
 @keyframes hero-words-fallback { to { opacity: 1; } }
+
+/* The film is a normal, visible video again: phones only start a video that is really on the page. */
+.hero video.hero__film { display: block !important; width: 100%; height: 100%; object-fit: cover; }
+/* Photo slider: a quicker glide, and a finger can swipe it sideways anywhere on it. */
+.gallery.is-enhanced .gallery__track { transition-duration: 800ms; }
+.gallery.is-enhanced .gallery__track.is-instant, .gallery.is-enhanced .gallery__track.is-dragging { transition: none; }
+.gallery.is-enhanced :is(.gallery__track, .gallery__slide, .gallery__slide img) { touch-action: pan-y; }
+.gallery__slide img { -webkit-user-drag: none; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
