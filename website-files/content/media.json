@@ -1,0 +1,54 @@
+{
+  "_help": "Photos for the homepage photo slider and the hand-picked Instagram posts (used when the automatic Instagram feed is off or not set up).",
+  "gallery": {
+    "delay": 1000,
+    "slides": [
+      {
+        "image": "assets/slide-truffle-spatula.webp",
+        "alt": "Truffle Smash on a spatula",
+        "visible": true
+      },
+      {
+        "image": "assets/story-seven-restaurant.webp",
+        "alt": "Inside SEVEN: red stools, steel tables and the tree",
+        "visible": true
+      },
+      {
+        "image": "assets/slide-burger-close-up.webp",
+        "alt": "Close-up of a SEVEN burger with smashed beef, cheddar, pickles and lettuce",
+        "visible": true
+      },
+      {
+        "image": "assets/slide-bbq-wings.webp",
+        "alt": "SEVEN BBQ wings in a red SEVEN cup",
+        "visible": true
+      },
+      {
+        "image": "assets/slide-ice-cream.webp",
+        "alt": "Close-up of SEVEN ice cream",
+        "visible": true
+      },
+      {
+        "image": "assets/story-seven-wall.webp",
+        "alt": "The lit SEVEN Burger sign inside the restaurant",
+        "visible": true
+      }
+    ]
+  },
+  "instagramPosts": [
+    {
+      "id": "ig-1",
+      "image": "assets/instagram-post-1.jpg",
+      "url": "https://www.instagram.com/p/DfCToMus_LJ/",
+      "alt": "SEVEN Instagram post — wrapped burger",
+      "visible": true
+    },
+    {
+      "id": "ig-2",
+      "image": "assets/instagram-post-2.jpg",
+      "url": "https://www.instagram.com/p/DfCTkm9MIEc/",
+      "alt": "SEVEN Instagram post — cold drink",
+      "visible": true
+    }
+  ]
+}
