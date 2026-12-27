@@ -12,23 +12,27 @@
   },
   "marquee": [
     {
+      "text": "HOMEMADE SAUCE",
+      "visible": true
+    },
+    {
+      "text": "LOCAL FRESH BEEF",
+      "visible": true
+    },
+    {
+      "text": "CLEAN BY STANDARD",
+      "visible": true
+    },
+    {
+      "text": "QUALITY IN EVERY BITE",
+      "visible": true
+    },
+    {
+      "text": "BIG FLAVORS",
+      "visible": true
+    },
+    {
       "text": "SMASHED TO ORDER",
-      "visible": true
-    },
-    {
-      "text": "BIG FLAVOR",
-      "visible": true
-    },
-    {
-      "text": "CRISPY EDGES",
-      "visible": true
-    },
-    {
-      "text": "SOFT BUNS",
-      "visible": true
-    },
-    {
-      "text": "HOUSE SAUCES",
       "visible": true
     }
   ],
