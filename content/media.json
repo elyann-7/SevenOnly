@@ -1,7 +1,7 @@
 {
   "_help": "Photos for the homepage photo slider and the hand-picked Instagram posts (used when the automatic Instagram feed is off or not set up).",
   "gallery": {
-    "delay": 2000,
+    "delay": 1000,
     "slides": [
       {
         "image": "assets/slide-truffle-spatula.webp",
