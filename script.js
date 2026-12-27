@@ -1100,45 +1100,7 @@ if (playlistViewport && playlistAlbums.length) {
   new MutationObserver(request).observe(document.body, { attributes: true, attributeFilter: ['class'] });
   update();
 
-  // Sample the strip of the hero picture that sits behind the header (object-fit: cover aware).
-  if (!hero) return;
-  const canvas = document.createElement('canvas');
-  canvas.width = 48; canvas.height = 6;
-  let ctx = null;
-  try { ctx = canvas.getContext('2d', { willReadFrequently: true }); } catch (_) {}
-  const sample = (source, sw, sh) => {
-    if (!ctx || !sw || !sh) return;
-    const box = hero.getBoundingClientRect();
-    const bar = header.getBoundingClientRect().height;
-    if (!box.width || !box.height) return;
-    const scale = Math.max(box.width / sw, box.height / sh);       // cover
-    const visW = box.width / scale, visH = box.height / scale;
-    const sx = (sw - visW) / 2, sy = (sh - visH) / 2;
-    const stripH = Math.min(visH, (bar / box.height) * visH);
-    try {
-      ctx.drawImage(source, sx, sy, visW, stripH, 0, 0, canvas.width, canvas.height);
-      const d = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
-      let sum = 0;
-      for (let i = 0; i < d.length; i += 4) sum += 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2];
-      const lum = sum / (d.length / 4) / 255;
-      // Hysteresis so the colour doesn't flicker on mid-tone frames.
-      // Over the hero video the logo, links and dots always stay white (no colour change with the footage).
-      const dark = true;
-      if (dark !== heroIsDark) { heroIsDark = dark; request(); }
-    } catch (_) {
-      // Canvas blocked (e.g. the page opened straight from disk): keep white over the hero.
-      ctx = null;
-    }
-  };
-  const tick = () => {
-    if (!ctx) return;
-    if (!scrolled && !document.hidden) {
-      if (video && hero.classList.contains('is-video-playing') && video.readyState >= 2) sample(video, video.videoWidth, video.videoHeight);
-      else if (poster?.complete) sample(poster, poster.naturalWidth, poster.naturalHeight);
-    }
-    window.setTimeout(tick, 400);
-  };
-  tick();
+  // (The logo and dots are always white over the film, so the film is not read back here: that made phones stutter.)
 })();
 
 // Note the moment a page of the site is left (link to another page, back button…). The loading

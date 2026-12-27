@@ -983,3 +983,6 @@ html:not(.hero-in) .hero :is(.hero-text, .hero-aside) { opacity: 0; animation: h
 .gallery.is-enhanced .gallery__track.is-instant, .gallery.is-enhanced .gallery__track.is-dragging { transition: none; }
 .gallery.is-enhanced :is(.gallery__track, .gallery__slide, .gallery__slide img) { touch-action: pan-y; }
 .gallery__slide img { -webkit-user-drag: none; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
+
+/* Low Power Mode: the film drawn by film-player.js, exactly where the video would be. */
+.hero .hero__film-canvas { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }

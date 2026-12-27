@@ -272,6 +272,7 @@ window.sevenOnLoad = (fn) => {
       const tall = safeMedia(c.hero.videoPhone, { images: false }) || wide;
       const upright = window.matchMedia('(orientation: portrait)');
       const pick = () => {
+        if (video.closest('.hero').dataset.picture) return;   // Low Power Mode: hero-start.js draws the film itself
         const src = upright.matches ? tall : wide;
         // The page already starts the right film from its <source> tags; only step in when it differs.
         const now = video.currentSrc || video.src || (upright.matches && video.querySelector('source[media]') || video.querySelector('source:not([media])'))?.src || '';

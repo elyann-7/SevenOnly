@@ -13,27 +13,44 @@
   const upright = () => window.matchMedia('(orientation: portrait)').matches;
 
   // A phone in Low Power Mode or data saver refuses every video until it is touched.
-  // It gets the same film as a moving picture, which such phones do allow.
-  const movingPicture = () => {
+  // There the same film is decoded and drawn on a canvas (film-player.js), just as smoothly.
+  let drawn = false;
+  const onScreen = () => { const box = hero.getBoundingClientRect(); return box.bottom > 0 && box.top < window.innerHeight; };
+  const drawFilm = () => {
     if (hero.dataset.picture) return;
     hero.dataset.picture = '1';
-    const tall = hero.querySelector('.hero__still source');
-    if (!upright() || !tall) { tellReady(); return; }
-    const picture = new Image();
-    picture.onload = () => { tall.srcset = picture.src; tellReady(); };
-    picture.onerror = tellReady;
-    picture.src = 'hero-moving-phone.webp';
+    const canvas = document.createElement('canvas');
+    canvas.className = 'hero__film-canvas';
+    canvas.setAttribute('aria-hidden', 'true');
+    const script = document.createElement('script');
+    const simple = () => {                                   // very old phones: a short moving picture
+      const tall = hero.querySelector('.hero__still source');
+      canvas.remove();
+      if (upright() && tall) tall.srcset = 'hero-moving-phone.webp';
+      tellReady();
+    };
+    script.onload = () => window.sevenFilm(upright() ? 'qr/menu-film-phone.mp4' : 'qr/menu-film-wide.mp4', canvas, onScreen).then(() => {
+      drawn = true;
+      hero.querySelector('.hero__still').after(canvas);
+      video.pause();
+      video.querySelectorAll('source').forEach((source) => source.remove());
+      video.removeAttribute('src'); video.load();            // the blocked video need not download any more
+      tellReady();
+    }).catch(simple);
+    script.onerror = simple;
+    script.src = 'film-player.js?v=105';
+    document.head.append(script);
   };
 
   const play = () => {
-    if (document.hidden || pending || !video.paused) return;
+    if (drawn || document.hidden || pending || !video.paused) return;
     video.muted = video.defaultMuted = true;
     video.loop = video.playsInline = true;
     video.controls = false;
     pending = true;
     try {
       Promise.resolve(video.play())
-        .catch((error) => { if (error && error.name === 'NotAllowedError') movingPicture(); })
+        .catch((error) => { if (error && error.name === 'NotAllowedError') drawFilm(); })
         .finally(() => { pending = false; });
     } catch (_) { pending = false; }
   };
@@ -62,7 +79,7 @@
   // Safety: whatever stops the film while it is on screen, it goes on again within a second.
   let last = -1; let still = 0;
   window.setInterval(() => {
-    if (document.hidden) return;
+    if (document.hidden || drawn) return;
     const box = hero.getBoundingClientRect();
     if (box.bottom <= 0 || box.top >= window.innerHeight) return;
     if (video.paused) { play(); return; }
