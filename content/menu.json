@@ -48,7 +48,7 @@
       },
       {
         "id": "kids",
-        "name": "Mini Seven Meal",
+        "name": "Kids Meal",
         "layout": "cards",
         "columns": 3,
         "visible": true
@@ -369,7 +369,7 @@
       },
       {
         "category": "kids",
-        "name": "Beef Meal",
+        "name": "Mini Seven Meal",
         "tagline": "",
         "description": "Little smashed beef burger with melted cheddar, lettuce and ketchup, plus SunQuick or Coca-Cola and a SEVEN toy.",
         "ingredients": "",
@@ -381,7 +381,7 @@
       },
       {
         "category": "kids",
-        "name": "Chicken Meal",
+        "name": "Mini Seven Meal",
         "tagline": "",
         "description": "Little crispy chicken sandwich with cheddar and mayo, plus SunQuick or Coca-Cola and a SEVEN toy.",
         "ingredients": "",
@@ -393,7 +393,7 @@
       },
       {
         "category": "kids",
-        "name": "Strips Meal",
+        "name": "Mini Seven Meal",
         "tagline": "",
         "description": "Crunchy chicken strips, plus SunQuick or Coca-Cola and a SEVEN toy.",
         "ingredients": "",
