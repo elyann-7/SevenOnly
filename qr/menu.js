@@ -154,7 +154,7 @@
     const next = () => { set(index + 1); clearTimeout(timer); timer = setTimeout(() => { if (index >= count) set(0, false); schedule(); }, 1100); };
     const schedule = () => {
       clearTimeout(timer);
-      if (!visible || dragging || document.hidden || reduceMotion.matches) return;
+      if (!visible || dragging || document.hidden || reduceMotion.matches || document.body.classList.contains('is-welcome')) return;
       timer = setTimeout(next, delay);
     };
     // After sliding onto the copy of the first photo, jump back to the real one (invisible).
@@ -539,19 +539,22 @@
       if (n < 1) showButton(); else showCount(n);
     }, 1000);
   };
+  // The menu behind the film is laid out only now, so its photos never disturb the film.
+  const prepareMenu = () => { if (!document.body.classList.contains('app-ready')) { document.body.classList.add('app-ready'); measure(); padStrip(); } };
   const showButton = () => {
     if (introDone) return;
     introDone = true; clearInterval(introTimer);
     el.welcome.classList.remove('is-counting');
     el.welcome.classList.add('is-ready');
+    prepareMenu();
     el.cta.tabIndex = 0;
   };
   // The film starts in index.html itself, so it is already moving when this code arrives.
   const onWelcome = () => document.body.classList.contains('is-welcome');
-  let filmPending = false, filmBlocked = () => {};
+  let filmPending = false, filmDrawn = false, filmBlocked = () => {};
   const playFilm = () => {
     const v = el.video;
-    if (document.hidden || filmPending || !v.paused || !onWelcome()) return;
+    if (filmDrawn || document.hidden || filmPending || !v.paused || !onWelcome()) return;
     v.muted = v.defaultMuted = true; v.loop = true;
     filmPending = true;
     Promise.resolve(v.play()).catch((err) => { if (err && err.name === 'NotAllowedError') filmBlocked(); }).finally(() => { filmPending = false; });
@@ -563,14 +566,20 @@
     requestAnimationFrame(() => el.welcome.classList.add('is-started'));
     let counting = false;
     const count = () => { if (!counting) { counting = true; startCountdown(); } };
-    // A phone in battery-saver mode refuses every video: it gets the film as a moving picture.
+    // A phone in Low Power Mode refuses every video: film-player.js draws the film instead.
     filmBlocked = () => {
-      if (wide) { count(); return; }
       if (el.poster.dataset.moving) return;
       el.poster.dataset.moving = '1';
-      const picture = new Image();
-      picture.onload = () => { el.poster.src = picture.src; count(); };
-      picture.src = '../hero-moving-phone.webp';
+      const canvas = document.createElement('canvas');
+      canvas.className = 'welcome__film'; canvas.setAttribute('aria-hidden', 'true');
+      const simple = () => { canvas.remove(); if (!wide) el.poster.src = '../hero-moving-phone.webp'; count(); };
+      const script = document.createElement('script');
+      script.onload = () => window.sevenFilm(wide ? 'menu-film-wide.mp4' : 'menu-film-phone.mp4', canvas, onWelcome).then(() => {
+        filmDrawn = true; v.pause(); v.after(canvas); count();
+      }).catch(simple);
+      script.onerror = simple;
+      script.src = '../film-player.js?v=105';
+      document.head.append(script);
     };
     const moving = () => { if (!v.paused && v.currentTime > 0.05) { el.welcome.classList.add('is-playing'); count(); } };
     ['playing', 'timeupdate'].forEach((n) => v.addEventListener(n, moving));
@@ -600,7 +609,7 @@
     el.welcome.setAttribute('aria-hidden', 'true');
     el.video.pause();
     if (push) history.pushState({ seven: 'menu' }, '');
-    measure(); padStrip(); spy(true);
+    measure(); padStrip(); spy(true); startBanner();
     requestAnimationFrame(() => { $$('[data-reveal]').forEach((n) => { const r = n.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) n.classList.add('is-in'); }); observeReveals(); });
     const finish = () => { el.welcome.hidden = true; };
     if (instant || reduceMotion.matches) finish(); else setTimeout(finish, 560);

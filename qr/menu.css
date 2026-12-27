@@ -746,3 +746,8 @@ html[lang="ckb"] .sheet__ingredients h3, html[lang="ar"] .sheet__ingredients h3 
 .welcome__video::-webkit-media-controls, .welcome__video::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none; }
 .welcome__video { transition: none; }
 .welcome > picture { position: absolute; inset: 0; }
+
+/* While the film plays: no blur over it and no hidden menu to draw underneath (both made phones stutter). */
+body.is-welcome:not(.app-ready) .app { display: none; }
+.welcome__count, .welcome__action .welcome__cta { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: rgba(20, 20, 20, .72); }
+.welcome__film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
