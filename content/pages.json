@@ -2,8 +2,10 @@
   "_help": "Headings, text, buttons and pictures of each homepage section, in page order.",
   "hero": {
     "title": "I AM\nOBSESSED",
-    "video": "assets/hero-sounds-of-obsession.mp4",
-    "poster": "",
+    "video": "assets/hero-seven-wide.mp4",
+    "videoPhone": "assets/hero-seven-phone.mp4",
+    "posterPhone": "assets/hero-still-phone.webp",
+    "poster": "assets/hero-still-wide.webp",
     "asideText": "",
     "buttonText": "EXPLORE MENU",
     "buttonLink": "menu.html"
@@ -68,7 +70,7 @@
         "visible": true
       },
       {
-        "image": "assets/menu-chicken-wrap.webp",
+        "image": "assets/story-seven-wrap.webp",
         "alt": "SEVEN chicken wrap in SEVEN paper",
         "fit": "cover",
         "visible": true

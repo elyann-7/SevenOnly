@@ -29,14 +29,14 @@
         "id": "sides",
         "name": "Sides",
         "layout": "cards",
-        "columns": 4,
+        "columns": 3,
         "visible": true
       },
       {
         "id": "sauces",
         "name": "Sauces",
         "layout": "cards",
-        "columns": 3,
+        "columns": 4,
         "visible": true
       },
       {
@@ -212,18 +212,6 @@
         "visible": true
       },
       {
-        "category": "sides",
-        "name": "Mozzarella",
-        "tagline": "",
-        "description": "Crispy outside, warm and melty inside.",
-        "ingredients": "",
-        "price": "",
-        "image": "assets/menu-mozzarella.webp",
-        "fit": "cover",
-        "available": true,
-        "visible": true
-      },
-      {
         "category": "sauces",
         "name": "BBQ",
         "tagline": "",
@@ -279,6 +267,30 @@
         "ingredients": "",
         "price": "",
         "image": "assets/menu-sauce-ranch.webp",
+        "fit": "cover",
+        "available": true,
+        "visible": true
+      },
+      {
+        "category": "sauces",
+        "name": "Cheese Sauce",
+        "tagline": "",
+        "description": "Smooth, rich and cheesy.",
+        "ingredients": "",
+        "price": "",
+        "image": "assets/menu-sauce-cheese.webp",
+        "fit": "cover",
+        "available": true,
+        "visible": true
+      },
+      {
+        "category": "sauces",
+        "name": "Special Sauce",
+        "tagline": "",
+        "description": "Creamy, with herbs.",
+        "ingredients": "",
+        "price": "",
+        "image": "assets/menu-sauce-special.webp",
         "fit": "cover",
         "available": true,
         "visible": true
