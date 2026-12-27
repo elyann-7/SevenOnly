@@ -1,4 +1,4 @@
-/* SEVEN — timed opening animation. Video loading never blocks entry. */
+/* SEVEN — timed opening animation. The opening film loads behind it and starts the moment it ends. */
 (function () {
   var root = document.documentElement;
   var intro = document.getElementById('intro');
@@ -25,10 +25,11 @@
   root.classList.add('has-intro', 'intro-lock');
 
   var DURATION = 2300;   // animation length on fast internet (whole intro ≤ 3s)
-  var LIMIT = 2800;     // hard limit; video buffering never holds the intro
+  var LIMIT = 6000;     // slow internet: wait near 100% for the film, but never longer than this
 
-  // A timed brand animation, independent of downloads and autoplay permission.
-  var ready = true, total = 1, done = 1;
+  // Ready = the opening film is loaded far enough to start at once (told by hero-start.js).
+  var ready = false, total = 1, done = 1;
+  document.addEventListener('seven:film-ready', function () { ready = true; }, { once: true });
   var opened = false;
   setTimeout(open, LIMIT);
 

@@ -247,8 +247,10 @@ const startEditor = (initialContent, api, signedOut) => {
     ] },
     { id: 'hero', title: 'Hero video', fields: [
       { path: 'hero.title', label: 'Title', type: 'textarea', rows: 2, hint: 'A new line makes a line break.' },
-      { path: 'hero.video', label: 'Video', type: 'video', hint: 'Upload an MP4 (best under 20 MB so it starts quickly on phones), or type a path such as assets/hero-video.mp4, or paste a link to an .mp4 file.' },
-      { path: 'hero.poster', label: 'Image shown while the video loads', type: 'image' },
+      { path: 'hero.video', label: 'Video for laptops (wide, 1920 × 1080)', type: 'video', hint: 'Upload an MP4 (best under 20 MB so it starts quickly), or type a path such as assets/hero-video.mp4, or paste a link to an .mp4 file.' },
+      { path: 'hero.videoPhone', label: 'Video for phones (vertical, 1080 × 1920)', type: 'video', hint: 'Plays on phones and upright tablets. Leave empty to use the wide video there too.' },
+      { path: 'hero.poster', label: 'First picture of the laptop video', type: 'image', hint: 'Shown for a moment while the video starts. If you change the video, upload its first frame here too.' },
+      { path: 'hero.posterPhone', label: 'First picture of the phone video', type: 'image' },
       { path: 'hero.asideText', label: 'Supporting line beside the button (laptop & desktop) — leave empty for none', type: 'textarea', rows: 2 },
       { path: 'hero.buttonText', label: 'Button text (laptop & desktop)', type: 'text', hint: 'Leave empty to hide the button.' },
       { path: 'hero.buttonLink', label: 'Button link (laptop & desktop)', type: 'text' }

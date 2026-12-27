@@ -1,13 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="stylesheet" href="intro.css?v=96">
+  <link rel="stylesheet" href="intro.css?v=103">
   <noscript><style>#intro{display:none}</style></noscript>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: https:; font-src 'self'; connect-src 'self'; frame-src https://www.google.com https://maps.google.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self' mailto:">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="description" content="SEVEN Smash Burger in Sulaymaniyah: burgers smashed to order, crispy edges, soft potato buns and house sauces. See the menu, find us and follow @seven.iraq.">
+  <!-- Opening film: its first frame is fetched before anything else. -->
+  <link rel="preload" as="image" href="assets/hero-still-phone.webp" media="(orientation: portrait)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/hero-still-wide.webp" media="(orientation: landscape)" fetchpriority="high">
+  <style>.hero{background:#7a4a1c url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAUACQDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDpLKONMSTYODgA+vrUes6tDGu1MKq9Sao3d4tvBGC2MA/jzXOXl2t2rIzbUYEc815tWvKc5Q6HfSpRjFS6k9zqqTOI42DMxwMev+RWVdai0LHa3TrzT5prOFh80jkHPZRnOf8AH86527m3vgHjPrRRopu6KqTstTqoLkTQJIijDDNFYdndSw26opGOvIor1E9DzmrM6PxRK8djE6Ng7ttcg15MP4v0oorm5VzPQ6ot8iK8k0jHJY5pqcnNFFa9DK95FyE5jFFFFUiHuf/Z) center/cover}@media (orientation:portrait){.hero{background-image:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAkABQDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwA07WYbkqVjABPGTXQWqRXHyhCpP905/SvOdHJMaY69a6nStYVbhVV1LjkjOa8yVSpGpfmdj0VThKNrG1PbvDKUKk9wV6GitIX8cyhz8pI55ort+sI5fq7PINEuWimjx0B61rgvFfllR/LViM4bABOR14/SuURmibIrSs707sE8n1PWsatK7ckbU6mlmd1DejyxRWTbEvCGJxn3org9jU6JnT7WHVnKLEh4IrXsrG3WJJfLDMefm5oor2ranltuxqdh247UUUVoQf/Z)}}</style>
+  <link rel="preload" as="script" href="hero-start.js?v=103" fetchpriority="high">
   <link rel="canonical" href="https://sevenonly.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="SEVEN Smash Burger">
@@ -22,19 +27,19 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <meta name="theme-color" content="#ffffff">
   <title>SEVEN Smash Burger — Sulaymaniyah</title>
-  <link rel="stylesheet" href="style.css?v=96">
+  <link rel="stylesheet" href="style.css?v=103">
   <!-- One design per screen type; screens/screens.js switches on only the matching file. -->
-  <link rel="stylesheet" href="screens/mobile.css?v=96" data-screen-css="mobile" media="(max-width: 767px)">
-  <link rel="stylesheet" href="screens/tablet.css?v=96" data-screen-css="tablet" media="(min-width: 768px) and (max-width: 1023px)">
-  <link rel="stylesheet" href="screens/wide.css?v=96" data-screen-css="laptop desktop large" media="(min-width: 1024px)">
-  <link rel="stylesheet" href="screens/laptop.css?v=96" data-screen-css="laptop" media="(min-width: 1024px) and (max-width: 1439px)">
-  <link rel="stylesheet" href="screens/desktop.css?v=96" data-screen-css="desktop" media="(min-width: 1440px) and (max-width: 1919px)">
-  <link rel="stylesheet" href="screens/large.css?v=96" data-screen-css="large" media="(min-width: 1920px)">
-  <script src="screens/screens.js?v=96"></script>
+  <link rel="stylesheet" href="screens/mobile.css?v=103" data-screen-css="mobile" media="(max-width: 767px)">
+  <link rel="stylesheet" href="screens/tablet.css?v=103" data-screen-css="tablet" media="(min-width: 768px) and (max-width: 1023px)">
+  <link rel="stylesheet" href="screens/wide.css?v=103" data-screen-css="laptop desktop large" media="(min-width: 1024px)">
+  <link rel="stylesheet" href="screens/laptop.css?v=103" data-screen-css="laptop" media="(min-width: 1024px) and (max-width: 1439px)">
+  <link rel="stylesheet" href="screens/desktop.css?v=103" data-screen-css="desktop" media="(min-width: 1440px) and (max-width: 1919px)">
+  <link rel="stylesheet" href="screens/large.css?v=103" data-screen-css="large" media="(min-width: 1920px)">
+  <script src="screens/screens.js?v=103"></script>
   <!-- Responsive art direction (typography, header, menu, per-screen layouts). Loaded last. -->
-  <link rel="stylesheet" href="art-direction.css?v=96">
+  <link rel="stylesheet" href="art-direction.css?v=103">
   <!-- New visual direction: scenes, grain, reveals, light sweep, magnetic hover. -->
-  <link rel="stylesheet" href="scenes.css?v=96">
+  <link rel="stylesheet" href="scenes.css?v=103">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Restaurant","name":"SEVEN Smash Burger","url":"https://sevenonly.com/","image":"https://sevenonly.com/assets/share-image.jpg","logo":"https://sevenonly.com/assets/seven-logo-horizontal.svg","servesCuisine":"Burgers","telephone":"+964 770 152 5140","email":"info@sevenonly.com","menu":"https://sevenonly.com/menu.html","address":{"@type":"PostalAddress","streetAddress":"Grand Boulevard – Nergis Park","addressLocality":"Sulaymaniyah","addressRegion":"Kurdistan Region","addressCountry":"IQ"},"sameAs":["https://www.instagram.com/seven.iraq/"]}
   </script>
@@ -47,7 +52,7 @@
       <span class="intro__num">0%</span>
     </div>
   </div>
-  <script src="intro.js?v=96"></script>
+  <script src="intro.js?v=103"></script>
   <main id="home" class="page-shell">
     <!-- All content on this page is in the /content JSON files (edit on GitHub or in admin.html) and built by site-config.js. -->
     <header id="header">
@@ -72,12 +77,18 @@
       </ul>
     </nav>
 
-    <section id="hero" class="hero" aria-label="SEVEN Smash Burger introduction">
+    <section id="hero" class="hero has-tall-film" aria-label="SEVEN Smash Burger introduction">
       <canvas class="hero__video hero__canvas" width="1320" height="720" aria-hidden="true"></canvas>
       <video style="display:none" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback noplaybackrate" tabindex="-1" aria-hidden="true" data-config-video="heroVideo">
-        <source src="assets/hero-sounds-of-obsession.mp4" type="video/mp4">
-        Your browser does not support the video tag.
+        <source src="assets/hero-seven-phone.mp4" type="video/mp4" media="(orientation: portrait)">
+        <source src="assets/hero-seven-wide.mp4" type="video/mp4">
       </video>
+      <!-- The film's own first frame: on screen at once, and replaced by the moving film without a jump. -->
+      <picture class="hero__still">
+        <source srcset="assets/hero-still-phone.webp" media="(orientation: portrait)">
+        <img class="hero__poster" src="assets/hero-still-wide.webp" alt="" fetchpriority="high" decoding="sync">
+      </picture>
+      <script src="hero-start.js?v=103" async></script>
       <div class="hero-shade" aria-hidden="true"></div>
       <div class="hero-text">
         <h1 data-config="heroTitle">I AM<br>OBSESSED</h1>
@@ -121,10 +132,10 @@
       <div class="gallery" aria-roledescription="carousel" aria-label="SEVEN restaurant photographs">
         <div class="gallery__track">
           <figure class="gallery__slide" aria-label="Slide 1 of 2">
-            <img src="assets/slide-truffle-spatula.webp" alt="SEVEN Truffle Burger on a spatula" draggable="false">
+            <img loading="lazy" fetchpriority="low" src="assets/slide-truffle-spatula.webp" alt="SEVEN Truffle Burger on a spatula" draggable="false">
           </figure>
           <figure class="gallery__slide" aria-label="Slide 2 of 2">
-            <img src="assets/slide-burger-close-up.webp" alt="Close-up of a SEVEN burger" draggable="false">
+            <img loading="lazy" fetchpriority="low" src="assets/slide-burger-close-up.webp" alt="Close-up of a SEVEN burger" draggable="false">
           </figure>
         </div>
         <div class="gallery__shade" aria-hidden="true"></div>
@@ -160,11 +171,11 @@
           <a class="burger-story__button" href="menu.html"><span class="burger-story__button-text">EXPLORE MENU</span></a>
         </div>
         <div class="burger-story__stage" id="burger-ingredients" aria-label="SEVEN burger ingredients, from top to bottom">
-          <div class="burger-story__piece" style="--index:0" data-name="Glossy Potato Bun"><img src="assets/top-bun.webp" alt="Glossy top potato bun"></div>
-          <div class="burger-story__piece" style="--index:1" data-name="Signature SEVEN Sauce"><img src="assets/sauce.webp" alt="Signature SEVEN sauce"></div>
-          <div class="burger-story__piece" style="--index:2" data-name="Melted Cheddar"><img src="assets/cheese.webp" alt="Melted cheddar cheese"></div>
-          <div class="burger-story__piece" style="--index:3" data-name="Smashed Beef Patty"><img src="assets/patty.webp" alt="Smashed beef patty with crispy edges"></div>
-          <div class="burger-story__piece" style="--index:4" data-name="Toasted Potato Bun"><img src="assets/bottom-bun.webp" alt="Toasted bottom potato bun"></div>
+          <div class="burger-story__piece" style="--index:0" data-name="Glossy Potato Bun"><img loading="lazy" fetchpriority="low" src="assets/top-bun.webp" alt="Glossy top potato bun"></div>
+          <div class="burger-story__piece" style="--index:1" data-name="Signature SEVEN Sauce"><img loading="lazy" fetchpriority="low" src="assets/sauce.webp" alt="Signature SEVEN sauce"></div>
+          <div class="burger-story__piece" style="--index:2" data-name="Melted Cheddar"><img loading="lazy" fetchpriority="low" src="assets/cheese.webp" alt="Melted cheddar cheese"></div>
+          <div class="burger-story__piece" style="--index:3" data-name="Smashed Beef Patty"><img loading="lazy" fetchpriority="low" src="assets/patty.webp" alt="Smashed beef patty with crispy edges"></div>
+          <div class="burger-story__piece" style="--index:4" data-name="Toasted Potato Bun"><img loading="lazy" fetchpriority="low" src="assets/bottom-bun.webp" alt="Toasted bottom potato bun"></div>
         </div>
       </div>
     </section>
@@ -179,15 +190,15 @@
         </div>
         <div class="best-sellers__cards" aria-label="SEVEN best-selling burgers">
           <article class="best-sellers__card" data-best-seller-card>
-            <img src="assets/best-truffle-burger.webp" alt="SEVEN Truffle Burger">
+            <img loading="lazy" fetchpriority="low" src="assets/best-truffle-burger.webp" alt="SEVEN Truffle Burger">
             <h3 data-config="bestSellerOne">TRUFFLE BURGER</h3>
           </article>
           <article class="best-sellers__card" data-best-seller-card>
-            <img src="assets/best-bbq-burger.webp" alt="SEVEN BBQ Burger">
+            <img loading="lazy" fetchpriority="low" src="assets/best-bbq-burger.webp" alt="SEVEN BBQ Burger">
             <h3 data-config="bestSellerTwo">BBQ BURGER</h3>
           </article>
           <article class="best-sellers__card" data-best-seller-card>
-            <img src="assets/best-classic-burger.webp" alt="SEVEN Classic Burger">
+            <img loading="lazy" fetchpriority="low" src="assets/best-classic-burger.webp" alt="SEVEN Classic Burger">
             <h3 data-config="bestSellerThree">CLASSIC BURGER</h3>
           </article>
         </div>
@@ -198,7 +209,7 @@
         <h2 id="partners-title">OUR PARTNERS</h2>
         <p>We carefully select partners who share our commitment to quality, consistency, and uncompromising standards. From ingredients to operations, we work with trusted partners who meet the high standards behind every Seven experience.</p>
         <div class="partners__logos" aria-label="Our partner: Coca-Cola">
-          <img class="partners__logo partners__logo--coke" src="assets/coca-cola-logo.webp" alt="Coca-Cola">
+          <img loading="lazy" fetchpriority="low" class="partners__logo partners__logo--coke" src="assets/coca-cola-logo.webp" alt="Coca-Cola">
         </div>
       </div>
     </section>
@@ -272,7 +283,7 @@
         <p class="contact__details"><a href="tel:+9647701525140">+964 770 152 5140</a><span aria-hidden="true">|</span><a href="mailto:info@sevenonly.com">info@sevenonly.com</a></p>
         <div class="contact__social">
           <!-- "Find us on" lettering: assets/find-us-on.svg (replaceable in the dashboard). -->
-          <p class="contact__find-us"><span class="visually-hidden">Find us on</span><img class="contact__find-us-art" src="assets/find-us-on.svg" alt="" draggable="false"></p>
+          <p class="contact__find-us"><span class="visually-hidden">Find us on</span><img loading="lazy" fetchpriority="low" class="contact__find-us-art" src="assets/find-us-on.svg" alt="" draggable="false"></p>
           <div class="contact__social-links" aria-label="SEVEN social media links">
             <a href="https://www.instagram.com/seven.iraq/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5Zm0 2A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5ZM17.5 6a1.1 1.1 0 1 1-1.1 1.1A1.1 1.1 0 0 1 17.5 6Z"/></svg></a>
             <a href="https://www.facebook.com/seven.iraq" target="_blank" rel="noopener noreferrer" aria-label="SEVEN on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1V10H8v3h2.4v8h3.1Z"/></svg></a>
@@ -293,7 +304,7 @@
         <a href="menu.html">Our Menu</a>
         <a href="#contact">Contact Us</a>
       </nav>
-      <a class="site-footer__logo" href="#home" aria-label="SEVEN home"><img src="assets/seven-logo-vertical-white.svg" alt="SEVEN Burger"></a>
+      <a class="site-footer__logo" href="#home" aria-label="SEVEN home"><img loading="lazy" fetchpriority="low" src="assets/seven-logo-vertical-white.svg" alt="SEVEN Burger"></a>
       <div class="site-footer__legal">
         <a href="legal-notices.html">Legal notices</a>
         <a href="terms.html">Terms &amp; Conditions</a>
@@ -302,7 +313,7 @@
       <p class="site-footer__copyright">©2026 | All rights reserved</p>
     </div>
   </footer>
-  <script src="content/content-bundle.js?v=96"></script>
-  <script src="site-config.js?v=96" data-then="script.js?v=96 scenes.js?v=96"></script>
+  <script src="content/content-bundle.js?v=103"></script>
+  <script src="site-config.js?v=103" data-then="script.js?v=103 scenes.js?v=103"></script>
 </body>
 </html>

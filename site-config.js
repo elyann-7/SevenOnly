@@ -267,9 +267,31 @@ window.sevenOnLoad = (fn) => {
     const video = $('#hero video');
     if (video) {
       video.removeAttribute('poster');
-      const source = video.querySelector('source');
-      const videoSrc = safeMedia(c.hero.video, { images: false });
-      if (source && videoSrc && source.getAttribute('src') !== videoSrc) { source.src = videoSrc; video.load(); }
+      // Upright screens (phones, upright tablets) play the vertical film; others the wide one.
+      const wide = safeMedia(c.hero.video, { images: false });
+      const tall = safeMedia(c.hero.videoPhone, { images: false }) || wide;
+      const upright = window.matchMedia('(orientation: portrait)');
+      const pick = () => {
+        const src = upright.matches ? tall : wide;
+        // The page already starts the right film from its <source> tags; only step in when it differs.
+        const now = video.currentSrc || video.src || (upright.matches && video.querySelector('source[media]') || video.querySelector('source:not([media])'))?.src || '';
+        if (src && now !== new URL(src, location.href).href) { video.src = src; video.load(); }
+      };
+      pick();
+      upright.onchange = pick;
+      video.addEventListener('loadedmetadata', pick, { once: true });
+      // First frames shown while the film starts (dashboard: Hero video).
+      const still = $('.hero__still');
+      const stillWide = safeMedia(c.hero.poster);
+      const stillTall = safeMedia(c.hero.posterPhone) || stillWide;
+      if (still) {
+        still.hidden = !stillWide;
+        const img = still.querySelector('img'); const tallSrc = still.querySelector('source');
+        if (stillTall && tallSrc.getAttribute('srcset') !== stillTall) tallSrc.srcset = stillTall;
+        if (stillWide && img.getAttribute('src') !== stillWide) img.src = stillWide;
+      }
+      // A wide film on a phone keeps the 4:5 opening, so its sides are not cut off so much.
+      document.querySelector('.hero')?.classList.toggle('has-tall-film', tall !== wide);
     }
 
     // Marquee

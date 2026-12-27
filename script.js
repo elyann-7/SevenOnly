@@ -48,69 +48,7 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
-// Start muted playback immediately and retry after browser/user lifecycle events.
-(() => {
-  const video = document.querySelector('.hero video');
-  if (!video) return;
-  const hero = video.closest('.hero');
-  const canvas = hero.querySelector('.hero__canvas');
-  const context = canvas?.getContext('2d', { alpha: false });
-  let framePending = false;
-  // Phones show only the middle of a wide video. For this film, slide the view to the food in
-  // the shots where it sits off-centre: [start second, horizontal position in %].
-  const FOCUS = [[0, 58], [1.08, 50], [22.45, 86], [24.55, 92]];
-  const focusShot = (time) => {
-    const follow = /hero-sounds-of-obsession/.test(video.currentSrc) && hero.clientWidth < hero.clientHeight;
-    const shot = FOCUS.filter(([start]) => time >= start).pop();
-    if (follow && shot) canvas.style.setProperty('object-position', `${shot[1]}% center`, 'important');
-    else canvas.style.removeProperty('object-position');
-  };
-  const drawFrame = (_, meta) => {
-    framePending = false;
-    if (context && video.readyState >= 2) {
-      if (canvas.width !== video.videoWidth || canvas.height !== video.videoHeight) {
-        canvas.width = video.videoWidth;
-        canvas.height = video.videoHeight;
-      }
-      context.drawImage(video, 0, 0, canvas.width, canvas.height);
-      focusShot(meta?.mediaTime ?? video.currentTime);
-    }
-    if (!video.paused && !video.ended && !document.hidden) scheduleFrame();
-  };
-  const scheduleFrame = () => {
-    if (framePending) return;
-    framePending = true;
-    if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(drawFrame);
-    else requestAnimationFrame(drawFrame);
-  };
-  video.addEventListener('loadeddata', drawFrame);
-  video.addEventListener('playing', scheduleFrame);
-  document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && !video.paused) scheduleFrame();
-  });
-  let pending = false;
-  const hide = () => hero.classList.remove('is-video-playing');
-  const play = () => {
-    if (!video.paused && video.readyState >= 3) hero.classList.add('is-video-playing');
-    if (document.hidden || pending || !video.paused) return;
-    video.muted = video.defaultMuted = true;
-    video.loop = video.autoplay = video.playsInline = true;
-    video.controls = false;
-    video.removeAttribute('controls');
-    pending = true;
-    try {
-      Promise.resolve(video.play()).catch(hide).finally(() => { pending = false; });
-    } catch (_) { pending = false; hide(); }
-  };
-  video.addEventListener('playing', () => hero.classList.add('is-video-playing'));
-  ['emptied', 'error'].forEach((event) => video.addEventListener(event, hide));
-  ['loadeddata', 'canplay'].forEach((event) => video.addEventListener(event, play));
-  ['touchend', 'pointerdown', 'click', 'keydown'].forEach((event) =>
-    window.addEventListener(event, play, { capture: true, passive: true }));
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) play(); });
-  window.addEventListener('pageshow', play);
-  play();
-})();
+// (The opening film is started by hero-start.js, before everything else on the page.)
 
 // Going to another page of the site (e.g. "Our Menu" / "Explore Menu" → menu page):
 // close the menu if open, fade the page out softly, then open the page.
@@ -273,7 +211,6 @@ if (gallery && galleryTrack && gallerySlides.length > 1) {
     const copy = slide.cloneNode(true);
     copy.setAttribute('aria-hidden', 'true');
     copy.classList.add('gallery__slide--clone');
-    copy.querySelectorAll('img').forEach((img) => { img.loading = 'eager'; });
     return copy;
   };
   const before = makeClone(gallerySlides[count - 1]);
@@ -284,7 +221,7 @@ if (gallery && galleryTrack && gallerySlides.length > 1) {
   [before, ...gallerySlides, after].forEach((slide, i) => {
     slide.style.transform = `translate3d(${-GALLERY_DIRECTION * (i - 1) * 100}%,0,0)`;
   });
-  gallerySlides.forEach((slide) => slide.querySelectorAll('img').forEach((img) => { img.loading = 'eager'; }));
+  (window.sevenFilmReady || Promise.resolve()).then(() => galleryTrack.querySelectorAll('img').forEach((img) => { img.loading = 'eager'; }));
   gallery.classList.add('is-enhanced');
 
   const readSaved = () => {
@@ -1205,5 +1142,5 @@ if (playlistViewport && playlistAlbums.length) {
 
 // Note the moment a page of the site is left (link to another page, back button…). The loading
 // intro on the home page uses it to skip itself when you come back from inside the site.
-// A refresh still shows the intro (intro.js checks for that first).
+// (See intro.js.)
 window.addEventListener('pagehide', () => { try { localStorage.setItem('seven-left-at', String(Date.now())); } catch (e) {} });
