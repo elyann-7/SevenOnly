@@ -13,28 +13,28 @@
       },
       {
         "id": "chicken",
-        "name": "Chicken",
+        "name": "Chick",
         "layout": "cards",
         "columns": 3,
         "visible": true
       },
       {
         "id": "wings",
-        "name": "Wings",
+        "name": "Dipped Wings",
         "layout": "cards",
         "columns": 3,
         "visible": true
       },
       {
         "id": "sides",
-        "name": "Sides",
+        "name": "Side",
         "layout": "cards",
         "columns": 3,
         "visible": true
       },
       {
         "id": "sauces",
-        "name": "Sauces",
+        "name": "Homemade Sauce",
         "layout": "cards",
         "columns": 4,
         "visible": true
@@ -57,7 +57,7 @@
     "items": [
       {
         "category": "beef",
-        "name": "Classic Burger",
+        "name": "Seven's Classic",
         "tagline": "",
         "description": "Juicy smashed beef with melted cheddar, pickles, onion, tomato, fresh lettuce and our Classic sauce.",
         "ingredients": "",
@@ -69,7 +69,7 @@
       },
       {
         "category": "beef",
-        "name": "BBQ Burger",
+        "name": "Smokey Smash",
         "tagline": "",
         "description": "Smashed beef with melted cheddar, beef bacon, crispy onions, lettuce and smoky BBQ sauce.",
         "ingredients": "",
@@ -81,7 +81,7 @@
       },
       {
         "category": "beef",
-        "name": "Truffle Burger",
+        "name": "Truffle Smash",
         "tagline": "",
         "description": "Smashed beef with Swiss cheese, sautéed mushrooms, Parmesan, fresh rocca, crispy onions and creamy truffle sauce.",
         "ingredients": "",
@@ -93,7 +93,7 @@
       },
       {
         "category": "beef",
-        "name": "Spicy Burger",
+        "name": "Hot Seven",
         "tagline": "",
         "description": "Beef smashed with jalapeño, melted cheddar, tangy pickles, lettuce and spicy mayo.",
         "ingredients": "",
@@ -105,7 +105,7 @@
       },
       {
         "category": "chicken",
-        "name": "Chicken Sandwich",
+        "name": "Crispy Sandwich",
         "tagline": "",
         "description": "Crispy chicken breast with cheddar, tomato, crunchy iceberg and mayo in a buttery toasted bun.",
         "ingredients": "",
@@ -117,7 +117,7 @@
       },
       {
         "category": "chicken",
-        "name": "Chicken Wrap",
+        "name": "Seven Wrap",
         "tagline": "",
         "description": "Crispy chicken strips with cheddar, tomato, crunchy iceberg and pepper mayo in a soft tortilla.",
         "ingredients": "",
@@ -129,7 +129,7 @@
       },
       {
         "category": "chicken",
-        "name": "Chicken Strips",
+        "name": "Golden Strips",
         "tagline": "",
         "description": "Golden, crunchy strips of tender chicken.",
         "ingredients": "",
@@ -189,7 +189,7 @@
       },
       {
         "category": "sides",
-        "name": "Dipper Fries",
+        "name": "Scooper Fries",
         "tagline": "",
         "description": "Curved, golden potatoes made for dipping.",
         "ingredients": "",
@@ -297,7 +297,7 @@
       },
       {
         "category": "sweet",
-        "name": "Sevenkies on Ice Cream",
+        "name": "Cookie Cloud",
         "tagline": "",
         "description": "Warm, melty chocolate Sevenkies on cold vanilla ice cream. Hot, cold and sweet in every bite.",
         "ingredients": "",
@@ -333,7 +333,7 @@
       },
       {
         "category": "sweet",
-        "name": "Vanilla Shake",
+        "name": "Vanilla Seven Shake",
         "tagline": "",
         "description": "Cold, creamy vanilla.",
         "ingredients": "",
@@ -345,7 +345,7 @@
       },
       {
         "category": "sweet",
-        "name": "Lotus Shake",
+        "name": "Lotus Seven Shake",
         "tagline": "",
         "description": "Creamy, with caramelised Lotus biscuit.",
         "ingredients": "",
@@ -357,7 +357,7 @@
       },
       {
         "category": "sweet",
-        "name": "Oreo Shake",
+        "name": "Oreo Seven Shake",
         "tagline": "",
         "description": "Creamy, with crushed Oreo.",
         "ingredients": "",

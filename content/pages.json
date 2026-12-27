@@ -71,7 +71,7 @@
       },
       {
         "image": "assets/story-seven-wrap.webp",
-        "alt": "SEVEN chicken wrap in SEVEN paper",
+        "alt": "Seven Wrap in SEVEN paper",
         "fit": "cover",
         "visible": true
       },
@@ -123,7 +123,7 @@
     "buttonLink": "menu.html",
     "items": [
       {
-        "name": "TRUFFLE BURGER",
+        "name": "TRUFFLE SMASH",
         "image": "assets/best-truffle-burger.webp",
         "description": "",
         "price": "",
@@ -131,7 +131,7 @@
         "visible": true
       },
       {
-        "name": "BBQ BURGER",
+        "name": "SMOKEY SMASH",
         "image": "assets/best-bbq-burger.webp",
         "description": "",
         "price": "",
@@ -139,7 +139,7 @@
         "visible": true
       },
       {
-        "name": "CLASSIC BURGER",
+        "name": "SEVEN'S CLASSIC",
         "image": "assets/best-classic-burger.webp",
         "description": "",
         "price": "",
