@@ -227,6 +227,13 @@
         "visible": true
       },
       {
+        "name": "Cruash",
+        "image": "assets/cruash-logo.webp",
+        "link": "",
+        "style": "cruash",
+        "visible": true
+      },
+      {
         "name": "Cooper-Atkins",
         "image": "assets/cooper-atkins-logo.webp",
         "link": "",
