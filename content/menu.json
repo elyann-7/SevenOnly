@@ -13,7 +13,7 @@
       },
       {
         "id": "chicken",
-        "name": "Chick",
+        "name": "Chicken",
         "layout": "cards",
         "columns": 3,
         "visible": true
@@ -48,7 +48,7 @@
       },
       {
         "id": "kids",
-        "name": "Kids Meal",
+        "name": "Mini Seven Meal",
         "layout": "cards",
         "columns": 3,
         "visible": true
