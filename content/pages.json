@@ -157,6 +157,13 @@
     "text": "We carefully select partners who share our commitment to quality, consistency, and uncompromising standards. From ingredients to operations, we work with trusted partners who meet the high standards behind every Seven experience.",
     "logos": [
       {
+        "name": "Hama Group",
+        "image": "assets/hama-group-logo.webp",
+        "link": "",
+        "style": "main",
+        "visible": true
+      },
+      {
         "name": "Coca-Cola",
         "image": "assets/coca-cola-logo.webp",
         "link": "",
