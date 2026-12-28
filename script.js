@@ -451,6 +451,8 @@ const playlistAlbums = ((window.SEVEN_CONFIG?.get().playlist?.items) || [])
     // Only real web links open (http/https); anything else is ignored.
     playlistUrl: /^https?:/i.test(window.SEVEN_CONFIG.safeHref(item.link, '')) ? window.SEVEN_CONFIG.safeHref(item.link, '') : '#',
     embedUrl: window.SEVEN_CONFIG.youtubeEmbed(item.link),
+    // A song photo fills the oval; its "color" shows while the photo is loading.
+    tint: /^#[0-9a-f]{6}$/i.test(item.color || '') ? item.color : '',
     colors: PLAYLIST_TONES[i % PLAYLIST_TONES.length]
   }));
 
@@ -701,7 +703,7 @@ if (playlistViewport && playlistAlbums.length) {
     card.dataset.i = i;
     if (isCopy) { card.tabIndex = -1; card.setAttribute('aria-hidden', 'true'); }
     else card.setAttribute('aria-label', `${album.title} — ${album.artist}`);
-    card.innerHTML = `<span class="playlist__art">${album.cover ? `<img src="${window.SEVEN_CONFIG.esc(album.cover)}" alt="" draggable="false" loading="lazy" decoding="async">` : generatedArt(album)}</span><span class="playlist__play" aria-hidden="true"></span>`;
+    card.innerHTML = `<span class="playlist__art${album.cover && album.tint ? ' playlist__art--song" style="background:' + album.tint : ''}">${album.cover ? `<img src="${window.SEVEN_CONFIG.esc(album.cover)}" alt="" draggable="false" loading="lazy" decoding="async">` : generatedArt(album)}</span><span class="playlist__play" aria-hidden="true"></span>`;
     return card;
   };
 
