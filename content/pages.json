@@ -157,13 +157,6 @@
     "text": "We carefully select partners who share our commitment to quality, consistency, and uncompromising standards. From ingredients to operations, we work with trusted partners who meet the high standards behind every Seven experience.",
     "logos": [
       {
-        "name": "Hama Group",
-        "image": "assets/hama-group-logo.webp",
-        "link": "",
-        "style": "main",
-        "visible": true
-      },
-      {
         "name": "Coca-Cola",
         "image": "assets/coca-cola-logo.webp",
         "link": "",
@@ -206,10 +199,10 @@
         "visible": true
       },
       {
-        "name": "Cruash",
-        "image": "assets/cruash-logo.webp",
+        "name": "Hama Group",
+        "image": "assets/hama-group-logo.webp",
         "link": "",
-        "style": "cruash",
+        "style": "hama-group",
         "visible": true
       },
       {
@@ -231,13 +224,6 @@
         "image": "assets/diversey-logo.webp",
         "link": "",
         "style": "diversey",
-        "visible": true
-      },
-      {
-        "name": "Hama Production",
-        "image": "assets/hama-production-logo.webp",
-        "link": "",
-        "style": "hama",
         "visible": true
       },
       {
