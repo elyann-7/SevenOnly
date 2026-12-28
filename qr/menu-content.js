@@ -1,6 +1,6 @@
 /* SEVEN QR menu: names, prices, descriptions and photos.
    To change a price: find the dish and edit the number after "price" (8500 = 8,500 IQD).
-   null = "Price coming soon".  "soldOut": true = shows Sold out.  "visible": false = hidden. */
+   null = "Price coming soon".  "meal": true = shows Make It a Meal.  "soldOut": true = shows Sold out.  "visible": false = hidden. */
 window.SEVEN_MENU_PUBLISHED = {
   "version": 2,
   "brand": {
@@ -71,7 +71,8 @@ window.SEVEN_MENU_PUBLISHED = {
           "options": [],
           "soldOut": false,
           "visible": true,
-          "sample": false
+          "sample": false,
+          "meal": true
         },
         {
           "id": "truffle-smash",
@@ -97,7 +98,8 @@ window.SEVEN_MENU_PUBLISHED = {
           "options": [],
           "soldOut": false,
           "visible": true,
-          "sample": false
+          "sample": false,
+          "meal": true
         },
         {
           "id": "smokey-smash",
@@ -123,7 +125,8 @@ window.SEVEN_MENU_PUBLISHED = {
           "options": [],
           "soldOut": false,
           "visible": true,
-          "sample": false
+          "sample": false,
+          "meal": true
         },
         {
           "id": "hot-seven",
@@ -149,7 +152,8 @@ window.SEVEN_MENU_PUBLISHED = {
           "options": [],
           "soldOut": false,
           "visible": true,
-          "sample": false
+          "sample": false,
+          "meal": true
         }
       ]
     },
@@ -158,7 +162,7 @@ window.SEVEN_MENU_PUBLISHED = {
       "icon": "chicken",
       "visible": true,
       "name": {
-        "en": "Chick",
+        "en": "Chicken",
         "ckb": "مریشک",
         "ar": "دجاج"
       },
@@ -188,7 +192,8 @@ window.SEVEN_MENU_PUBLISHED = {
           "options": [],
           "soldOut": false,
           "visible": true,
-          "sample": false
+          "sample": false,
+          "meal": true
         },
         {
           "id": "seven-wrap",
@@ -214,7 +219,8 @@ window.SEVEN_MENU_PUBLISHED = {
           "options": [],
           "soldOut": false,
           "visible": true,
-          "sample": false
+          "sample": false,
+          "meal": true
         },
         {
           "id": "golden-strips",
@@ -246,7 +252,7 @@ window.SEVEN_MENU_PUBLISHED = {
     },
     {
       "id": "dipped-wings",
-      "icon": "chicken",
+      "icon": "wings",
       "visible": true,
       "name": {
         "en": "Dipped Wings",
@@ -821,9 +827,9 @@ window.SEVEN_MENU_PUBLISHED = {
       "icon": "bear",
       "visible": true,
       "name": {
-        "en": "Kids Meal",
-        "ckb": "ژەمی منداڵان",
-        "ar": "وجبات الأطفال"
+        "en": "Mini Seven Meal",
+        "ckb": "مینی سێڤن میڵ",
+        "ar": "ميني سفن ميل"
       },
       "parts": [],
       "items": [
@@ -967,7 +973,7 @@ window.SEVEN_MENU_PUBLISHED = {
           "price": 2750,
           "options": [],
           "soldOut": false,
-          "visible": true,
+          "visible": false,
           "sample": false
         },
         {
@@ -987,7 +993,7 @@ window.SEVEN_MENU_PUBLISHED = {
             "ckb": "",
             "ar": ""
           },
-          "image": "",
+          "image": "../assets/menu-fried-onion.webp",
           "imageFit": "cover",
           "part": "",
           "price": 1000,
@@ -1078,7 +1084,7 @@ window.SEVEN_MENU_PUBLISHED = {
             "ckb": "",
             "ar": ""
           },
-          "image": "",
+          "image": "../assets/menu-water.webp",
           "imageFit": "cover",
           "part": "",
           "price": 750,

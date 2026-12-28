@@ -73,11 +73,22 @@
   };
   const placeholderArt = (iconName) => `<div class="placeholder-art">${M.icon(iconName || 'plate')}<span>${esc(L('photoSoon'))}</span></div>`;
 
+  const mealItem = (item) => {
+    if (!item.meal || item.soldOut || !M.hasPrice(item.price)) return null;
+    const meal = content.categories.flatMap((c) => c.items).find((x) => x.id === 'make-it-a-meal');
+    return meal && !meal.soldOut && M.hasPrice(meal.price) ? meal : null;
+  };
+  const PLUS = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
+  const mealStrip = (item) => {
+    const meal = mealItem(item);
+    return meal ? `<span class="card__meal" data-meal><i>${PLUS}</i><span>${esc(T(meal.name))}</span><b><bdi>+${esc(M.fmtNumber(meal.price))}</bdi></b></span>` : '';
+  };
+
   const card = (item, category, eager, i = 0) => {
     const price = M.priceText(item, content, lang);
     return `<button class="card${item.soldOut ? ' is-sold' : ''}" type="button" data-item="${esc(item.id)}" data-reveal style="--d:${i % 2}">
       <span class="card__media">${media(item, category, { eager })}${item.soldOut ? `<span class="tag tag--sold">${esc(L('soldOut'))}</span>` : ''}${item.sample ? `<span class="tag tag--sample">${esc(L('sample'))}</span>` : ''}</span>
-      <span class="card__info"><span class="card__name">${esc(T(item.name))}</span><span class="card__foot"><span class="card__price${price ? '' : ' is-tba'}"><bdi>${esc(price || L('priceTBA'))}</bdi></span></span></span>
+      <span class="card__info"><span class="card__name">${esc(T(item.name))}</span><span class="card__foot"><span class="card__price${price ? '' : ' is-tba'}"><bdi>${esc(price || L('priceTBA'))}</bdi></span></span></span>${mealStrip(item)}
     </button>`;
   };
 
@@ -446,7 +457,20 @@
     lastFocus?.focus?.({ preventScroll: true });
   };
 
-  const openSheet = (id) => {
+  // The switch in an opened sandwich: turning it on shows the full price of the meal.
+  const paintMeal = (on) => {
+    const { item } = itemIndex.get(openId);
+    const meal = mealItem(item);
+    const box = $('#sheet-meal');
+    box.hidden = !meal;
+    if (!meal) return;
+    box.setAttribute('aria-checked', String(on));
+    box.innerHTML = `<i>${PLUS}</i><span class="meal__text"><strong>${esc(T(meal.name))}</strong><small><bdi>+${esc(M.priceText(meal, content, lang))}</bdi></small></span><span class="meal__switch" aria-hidden="true"></span>`;
+    const total = on ? { ...item, price: Number(item.price) + Number(meal.price) } : item;
+    $('#sheet-price').innerHTML = `<bdi>${esc(M.priceText(total, content, lang))}</bdi>${on ? `<small><bdi>${esc(M.fmtNumber(item.price))} + ${esc(M.fmtNumber(meal.price))}</bdi></small>` : ''}`;
+  };
+
+  const openSheet = (id, asMeal = false) => {
     const entry = itemIndex.get(id);
     if (!entry) return;
     const { item, category } = entry;
@@ -460,6 +484,7 @@
     const priceEl = $('#sheet-price');
     priceEl.innerHTML = `<bdi>${esc(price || L('priceTBA'))}</bdi>`;
     priceEl.classList.toggle('is-tba', !price);
+    paintMeal(asMeal);
     const desc = T(item.description);
     $('#sheet-desc').textContent = desc;
     $('#sheet-desc').hidden = !desc;
@@ -638,8 +663,9 @@
   el.sections.addEventListener('click', (e) => {
     const heart = e.target.closest('[data-like]');
     if (heart && statsOn) { e.preventDefault(); e.stopPropagation(); toggleLike(heart.dataset.like); heart.classList.remove('pop'); void heart.offsetWidth; heart.classList.add('pop'); return; }
-    const c = e.target.closest('.card[data-item]'); if (c) openSheet(c.dataset.item);
+    const c = e.target.closest('.card[data-item]'); if (c) openSheet(c.dataset.item, !!e.target.closest('[data-meal]'));
   });
+  $('#sheet-meal').addEventListener('click', () => paintMeal($('#sheet-meal').getAttribute('aria-checked') !== 'true'));
   $('#sheet-like').addEventListener('click', () => { if (openId) { toggleLike(openId); const b = $('#sheet-like'); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); } });
   // A missing photo becomes the neat "photo coming soon" placeholder.
   document.addEventListener('error', (e) => {
