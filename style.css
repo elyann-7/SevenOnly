@@ -1547,3 +1547,8 @@ html[data-screen="mobile"] { --btn-text-nudge: .02em; }
 /* The hidden media element never exposes native mobile playback UI. */
 .hero video { display: none !important; }
 .hero .hero__canvas { object-fit: cover; pointer-events: none; }
+
+/* No red frame around things you tap or click (it stays for keyboard users only). */
+html.no-ring :is(:focus, :focus-visible) { outline: none !important; }
+html.no-ring :is(.instagram-feed__carousel, .story-strip):focus-visible { box-shadow: none !important; }
+html.no-ring .playlist__glass:has(.playlist__viewport:focus-visible) { box-shadow: 0 40px 80px -52px rgba(0, 0, 0, .24) !important; }

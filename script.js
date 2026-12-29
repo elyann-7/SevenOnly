@@ -1,3 +1,8 @@
+// The red focus frame is only for people moving with the keyboard (Tab). Touch and mouse never see it.
+document.documentElement.classList.add('no-ring');
+window.addEventListener('keydown', (e) => { if (e.key === 'Tab') document.documentElement.classList.remove('no-ring'); }, true);
+window.addEventListener('pointerdown', () => document.documentElement.classList.add('no-ring'), true);
+
 const menu = document.getElementById('menu');
 const menuButton = document.getElementById('menu-button');
 const closeButton = document.getElementById('close-menu');
