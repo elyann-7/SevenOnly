@@ -1,5 +1,5 @@
 # SEVEN — publish the website to GitHub Pages.
-# Runs on every push to main, every 6 hours (fresh Instagram posts), and by hand
+# Runs on every push to main, when there is a new Instagram post (checked every 5 minutes), and by hand
 # (Actions tab → "Publish website" → Run workflow).
 # Settings → Pages → Source must be "GitHub Actions".
 name: Publish website
@@ -8,7 +8,8 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: '17 */6 * * *'   # refresh the Instagram feed
+    - cron: '*/5 * * * *'    # quick check: new Instagram post? (publishes only if yes)
+    - cron: '17 */6 * * *'   # full refresh
     - cron: '41 3 * * 1'     # Mondays: also renew the Instagram token
   workflow_dispatch:
 
@@ -18,11 +19,30 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  # quick checks get their own lane, so they can never push out a waiting publish
+  group: ${{ github.event.schedule == '*/5 * * * *' && format('check-{0}', github.run_id) || 'pages' }}
   cancel-in-progress: false
 
 jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      go: ${{ steps.check.outputs.go }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Is there something to publish?
+        id: check
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          QUICK_CHECK: ${{ github.event.schedule == '*/5 * * * *' && '1' || '0' }}
+        run: node tools/instagram-check.mjs
+
   build:
+    needs: check
+    if: needs.check.outputs.go == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
