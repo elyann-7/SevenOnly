@@ -112,27 +112,27 @@
     "buttonLink": "menu.html",
     "layers": [
       {
-        "image": "assets/layer-top-bun.webp",
+        "image": "assets/layer-top-bun.webp?v=2",
         "label": "Glossy Potato Bun",
         "alt": "Glossy top potato bun"
       },
       {
-        "image": "assets/layer-sauce.webp",
+        "image": "assets/layer-sauce.webp?v=2",
         "label": "Signature SEVEN Sauce",
         "alt": "Signature SEVEN sauce"
       },
       {
-        "image": "assets/layer-cheese.webp",
+        "image": "assets/layer-cheese.webp?v=2",
         "label": "Melted Cheddar",
         "alt": "Melted cheddar cheese"
       },
       {
-        "image": "assets/layer-patty.webp",
+        "image": "assets/layer-patty.webp?v=2",
         "label": "Smashed Beef Patty",
         "alt": "Smashed beef patty with crispy edges"
       },
       {
-        "image": "assets/layer-bottom-bun.webp",
+        "image": "assets/layer-bottom-bun.webp?v=2",
         "label": "Toasted Potato Bun",
         "alt": "Toasted bottom potato bun"
       }
