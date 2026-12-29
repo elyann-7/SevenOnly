@@ -358,8 +358,8 @@ if (burgerSection) {
   const stage = burgerSection.querySelector('.burger-story__stage');
   const pieces = [...stage.querySelectorAll('.burger-story__piece')];
   //               top bun  sauce  cheese  patty  bottom bun
-  const compact   = [0,      .295,  .335,   .40,   .545];
-  const separated = [0,      .325,  .395,   .485,  .65];
+  const compact   = [0,      .285,  .325,   .395,  .480];
+  const separated = [0,      .385,  .568,   .752,  .992];
   let burgerFrame = 0;
   let labelsFor = 0; let labelHeights = [];   // measured once per screen width, not on every scroll step
   document.fonts?.ready.then(() => { labelsFor = 0; });
