@@ -62,26 +62,44 @@
     ],
     "photos": [
       {
-        "image": "assets/story-seven-wall.webp",
-        "alt": "The lit SEVEN Burger sign above the plants inside the restaurant",
+        "image": "assets/story-sign.webp",
+        "alt": "The lit SEVEN Burger sign above the plants",
         "fit": "cover",
         "visible": true
       },
       {
-        "image": "assets/story-seven-restaurant.webp",
-        "alt": "Inside SEVEN: red stools, steel tables and the tree",
+        "image": "assets/story-counter.webp",
+        "alt": "The SEVEN order counter and menu board",
         "fit": "cover",
         "visible": true
       },
       {
-        "image": "assets/story-seven-wrap.webp",
-        "alt": "Seven Wrap in SEVEN paper",
+        "image": "assets/story-corridor.webp",
+        "alt": "The SEVEN corridor with red floor lights",
         "fit": "cover",
         "visible": true
       },
       {
-        "image": "assets/story-seven-sign.webp",
-        "alt": "The glowing SEVEN Burger sign at night",
+        "image": "assets/story-dining.webp",
+        "alt": "Inside SEVEN: steel tables, plants and the red ceiling",
+        "fit": "cover",
+        "visible": true
+      },
+      {
+        "image": "assets/story-booths.webp",
+        "alt": "SEVEN booths beside the plant wall",
+        "fit": "cover",
+        "visible": true
+      },
+      {
+        "image": "assets/story-bench.webp",
+        "alt": "The SEVEN bench, tree and steel tables",
+        "fit": "cover",
+        "visible": true
+      },
+      {
+        "image": "assets/story-lounge.webp",
+        "alt": "The SEVEN dining room with red floor lights",
         "fit": "cover",
         "visible": true
       }
