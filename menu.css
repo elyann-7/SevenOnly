@@ -247,3 +247,6 @@ html.has-menu-view { overflow: hidden; }
 @keyframes menu-view-up { from { transform: translateY(100%); } }
 @keyframes menu-view-down { to { transform: translateY(100%); } }
 @media (prefers-reduced-motion: reduce) { .menu-view[open], .menu-view.is-closing, .menu-view::backdrop { animation-duration: .01s; } }
+
+/* Items without a photo yet: a quiet SEVEN logo instead of the word IMAGE. */
+.menu-item__placeholder b { width: 46%; height: 30%; overflow: hidden; color: transparent; font-size: 0; background: url("assets/seven-logo-horizontal.svg") center / contain no-repeat; opacity: .22; filter: grayscale(1); }
