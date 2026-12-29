@@ -22,15 +22,31 @@ window.SEVEN_MENU_PUBLISHED = {
     "seconds": 1,
     "photos": [
       {
-        "image": "../assets/slide-truffle-spatula.webp",
+        "image": "../assets/menu-slide-bun.webp",
         "visible": true
       },
       {
-        "image": "../assets/slide-bbq-wings.webp",
+        "image": "../assets/menu-slide-bite.webp",
         "visible": true
       },
       {
-        "image": "../assets/story-seven-restaurant.webp",
+        "image": "../assets/menu-slide-smash.webp",
+        "visible": true
+      },
+      {
+        "image": "../assets/menu-slide-sevenkie.webp",
+        "visible": true
+      },
+      {
+        "image": "../assets/menu-slide-beef.webp",
+        "visible": true
+      },
+      {
+        "image": "../assets/menu-slide-wrapped.webp",
+        "visible": true
+      },
+      {
+        "image": "../assets/menu-slide-shake.webp",
         "visible": true
       }
     ]

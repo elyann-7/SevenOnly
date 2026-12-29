@@ -751,6 +751,17 @@ html[lang="ckb"] .sheet__ingredients h3, html[lang="ar"] .sheet__ingredients h3 
 body.is-welcome:not(.app-ready) .app { display: none; }
 .welcome__count, .welcome__action .welcome__cta { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: rgba(20, 20, 20, .72); }
 .welcome__film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* Slider photos are 2:1 and are shown whole on every screen: nothing cut off, no dark shade over them. */
+.menu .banner { aspect-ratio: 2 / 1; min-height: 0; background: #1b1b1b; }
+.menu .banner::after { display: none; }
+/* Never taller than the screen: the whole photo shows as soon as the menu opens. */
+@media (min-width: 980px) { .menu .banner { max-width: max(640px, calc((100svh - 256px) * 2)); margin-inline: auto; } }
+/* Large desktops: the photo is wider than the dishes below it. */
+@media (min-width: 1700px) { .menu .banner { width: min(1400px, calc((100svh - 256px) * 2)); max-width: none; margin-inline: calc((100% - min(1400px, calc((100svh - 256px) * 2))) / 2); } }
+/* Nothing written over the photos (still read out by screen readers). */
+.menu .banner__text { position: absolute; inset: auto; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.banner__dots { bottom: 12px; padding: 5px 7px; border-radius: 99px; background: rgba(0, 0, 0, .38); }
+@media (min-width: 900px) { .banner__dots { inset-inline-end: 18px; bottom: 18px; } }
 
 /* Make It a Meal: a line at the bottom of each sandwich card, and a switch in the opened item. */
 .card__meal {
