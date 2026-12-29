@@ -194,13 +194,13 @@ if (pageShell && siteHeader) {
 }
 
 // Second-screen gallery: a seamless, endless slider.
-// Slides travel smoothly from LEFT to RIGHT (the next photo enters from the left,
-// matching the direction of the brand marquee above it). A copy of the first slide
+// The photos read from left to right: 1, 2, 3 … (the next photo is always on the
+// right, the same order as the photo strip on computers). A copy of the first slide
 // sits after the last one, so the loop always continues forward and never rewinds.
 // The current slide is remembered for the visit, so returning to the page (back
 // button, the menu page, or scrolling back up) resumes exactly where it was.
-// Change GALLERY_DIRECTION to -1 if the slides should travel right to left instead.
-const GALLERY_DIRECTION = 1;
+// Change GALLERY_DIRECTION to 1 if the next photo should come in from the left instead.
+const GALLERY_DIRECTION = -1;
 const gallery = document.querySelector('.gallery');
 const galleryTrack = gallery?.querySelector('.gallery__track');
 const gallerySlides = galleryTrack ? [...galleryTrack.querySelectorAll('.gallery__slide')] : [];
@@ -264,13 +264,24 @@ if (gallery && galleryTrack && gallerySlides.length > 1) {
   };
   galleryTrack.addEventListener('transitionend', (event) => { if (event.target === galleryTrack) settle(); });
 
+  // Unpacks a photo ahead of time (waits 2 s at most, for slow connections).
+  const ready = (i) => {
+    const img = gallerySlides[((i % count) + count) % count].querySelector('img');
+    if (!img || !img.decode) return Promise.resolve();
+    img.loading = 'eager';
+    return Promise.race([img.decode().catch(() => {}), new Promise((done) => { window.setTimeout(done, 2000); })]);
+  };
   const stop = () => { window.clearTimeout(timer); timer = 0; };
   const schedule = () => {
     stop();
     if (document.hidden || !inView || dragging) return;
     // Each photo rests this long after its 0.8 s glide.
     const delay = 800 + Math.max(500, Number(window.SEVEN_CONFIG?.get().gallery?.delay) || 1000);
-    timer = window.setTimeout(() => { goTo(index + 1); schedule(); }, delay);
+    // Only move when the next photo is fully ready, so the glide never stutters.
+    timer = window.setTimeout(() => {
+      const turn = timer;
+      ready(index + 1).then(() => { if (timer !== turn) return; goTo(index + 1); schedule(); ready(index + 1); });
+    }, delay);
   };
 
   // Pause while the gallery is off screen, so scrolling back up to it shows the
@@ -345,6 +356,8 @@ if (burgerSection) {
   const compact   = [0,      .295,  .335,   .40,   .545];
   const separated = [0,      .325,  .395,   .485,  .65];
   let burgerFrame = 0;
+  let labelsFor = 0; let labelHeights = [];   // measured once per screen width, not on every scroll step
+  document.fonts?.ready.then(() => { labelsFor = 0; });
   const stackHeight = (tops, width) => pieces.reduce((max, piece, i) =>
     Math.max(max, (tops[i] ?? 0) * width + piece.offsetHeight), 0);
   function updateBurger() {
@@ -390,14 +403,15 @@ if (burgerSection) {
     const offset = (fullHeight - stackHeight(currentTops, width)) / 2;
     if (fullHeight) stage.style.height = fullHeight.toFixed(1) + 'px';
     pieces.forEach((piece, i) => {
-      piece.style.top = ((currentTops[i] ?? 0) * width + offset).toFixed(2) + 'px';
+      piece.style.transform = `translate3d(-50%, ${((currentTops[i] ?? 0) * width + offset).toFixed(2)}px, 0)`; // moved by the graphics chip, no re-layout
       // Label i appears as its layer separates (top bun with the first gap); reverse on the way back.
       const lab = reduceBurgerMotion ? 1 : (i === 0 ? gapOpen[1] : gapOpen[i]);
       piece.style.setProperty('--lab', lab.toFixed(3));
     });
     // Each label sits level with its own ingredient; if two would touch, the lower one is
     // nudged down just enough (measured), so they stay readable on every screen.
-    const heights = pieces.map((piece) => labelHeight(piece));
+    if (labelsFor !== window.innerWidth) { labelsFor = window.innerWidth; labelHeights = pieces.map((piece) => labelHeight(piece)); }
+    const heights = labelHeights;
     let prevCentre = -Infinity; let prevHalf = 0; let lowest = 0;
     pieces.forEach((piece, i) => {
       const centre = (currentTops[i] ?? 0) * width + offset + piece.offsetHeight / 2;
@@ -537,9 +551,12 @@ if (instagramCarousel) {
     return idx * step - inset;
   };
   let nextStepAt = performance.now() + 3500;
+  let onScreen = true;
+  if ('IntersectionObserver' in window) new IntersectionObserver(([en]) => { onScreen = en.isIntersecting; }, { rootMargin: '120px 0px' }).observe(instagramCarousel);
   const tick = (now) => {
     const dt = Math.min(64, now - lastTime) / 1000;
     lastTime = now;
+    if (!onScreen) { requestAnimationFrame(tick); return; } // nobody sees it: rest
     if (!dragging && setWidth && snapMode()) {
       const kbFocus = instagramCarousel.contains(document.activeElement) && document.activeElement.matches(':focus-visible');
       if (target === null && Math.abs(nearest(position) - position) > 0.5) target = nearest(position); // always rest on a post edge
@@ -971,7 +988,9 @@ if (playlistViewport && playlistAlbums.length) {
     fig.className = `story-strip__photo story-strip__photo--${p.fit === 'contain' ? 'contain' : 'cover'}`;
     if (copy) fig.setAttribute('aria-hidden', 'true');
     const img = document.createElement('img');
-    img.src = window.SEVEN_CONFIG.safeMedia(p.image); img.loading = 'lazy'; img.alt = copy ? '' : (p.alt || ''); img.draggable = false; img.decoding = 'async';
+    // Normal screens get the lighter copy (still sharper than the frame); very large or retina screens the big one.
+    const needed = strip.clientHeight * 0.8 * (window.devicePixelRatio || 1);
+    img.src = (needed <= 1200 && window.SEVEN_CONFIG.safeMedia(p.small)) || window.SEVEN_CONFIG.safeMedia(p.image); img.loading = 'lazy'; img.alt = copy ? '' : (p.alt || ''); img.draggable = false; img.decoding = 'async';
     fig.appendChild(img);
     return fig;
   };
@@ -991,9 +1010,11 @@ if (playlistViewport && playlistAlbums.length) {
   };
   const draw = () => { if (setWidth) track.style.transform = `translate3d(${-(lead * setWidth + wrap(position))}px,0,0)`; };
   const speed = () => (window.SEVEN_SCREEN?.settings().storyDrift ?? 24);
+  let onScreen = true;
+  if ('IntersectionObserver' in window) new IntersectionObserver(([en]) => { onScreen = en.isIntersecting; }, { rootMargin: '120px 0px' }).observe(strip);
   const tick = (now) => {
     const dt = Math.min(64, now - last) / 1000; last = now;
-    if (setWidth && !dragging) {
+    if (setWidth && !dragging && onScreen) {
       if (target !== null) {
         position += (target - position) * (1 - Math.exp(-dt * 7));
         if (Math.abs(target - position) < 0.5) { position = target; target = null; resumeAt = now + 2500; }

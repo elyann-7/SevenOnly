@@ -545,7 +545,7 @@ a:focus-visible {
 .burger-story__piece{
   position:absolute;top:0;left:50%;
   width:calc(var(--w,.9) * 100%);height:auto;
-  transform:translateX(-50%);will-change:top;overflow:visible;
+  transform:translateX(-50%);will-change:transform;overflow:visible;
   display:block
 }
 /* Layer widths relative to the patty (the patty is the widest, with crispy edges past the bun). */

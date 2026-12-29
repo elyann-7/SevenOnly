@@ -147,7 +147,8 @@
   document.addEventListener('pointerleave', () => { release(magnet); magnet = null; });
 
   /* ---------- parallax images ---------- */
-  const PARALLAX = '.best-sellers__card img, .story-strip__photo img, .menu-item__img, .gallery__slide img';
+  // (Photos no longer drift while scrolling: every step redrew them and made the page stutter.)
+  const PARALLAX = '.no-parallax';
   const collect = () => { parallaxEls = [...document.querySelectorAll(PARALLAX)]; };
   window.sevenOnLoad(collect);
   collect();
