@@ -63,43 +63,43 @@
     "photos": [
       {
         "image": "assets/story-sign.webp",
+        "small": "assets/story-sign-phone.webp",
         "alt": "The lit SEVEN Burger sign above the plants",
         "fit": "cover",
         "visible": true
       },
       {
-        "image": "assets/story-counter.webp",
-        "alt": "The SEVEN order counter and menu board",
-        "fit": "cover",
-        "visible": true
-      },
-      {
-        "image": "assets/story-corridor.webp",
-        "alt": "The SEVEN corridor with red floor lights",
-        "fit": "cover",
-        "visible": true
-      },
-      {
-        "image": "assets/story-dining.webp",
-        "alt": "Inside SEVEN: steel tables, plants and the red ceiling",
+        "image": "assets/story-lounge.webp",
+        "small": "assets/story-lounge-phone.webp",
+        "alt": "The SEVEN dining room with red floor lights",
         "fit": "cover",
         "visible": true
       },
       {
         "image": "assets/story-booths.webp",
+        "small": "assets/story-booths-phone.webp",
         "alt": "SEVEN booths beside the plant wall",
         "fit": "cover",
         "visible": true
       },
       {
         "image": "assets/story-bench.webp",
+        "small": "assets/story-bench-phone.webp",
         "alt": "The SEVEN bench, tree and steel tables",
         "fit": "cover",
         "visible": true
       },
       {
-        "image": "assets/story-lounge.webp",
-        "alt": "The SEVEN dining room with red floor lights",
+        "image": "assets/story-counter.webp",
+        "small": "assets/story-counter-phone.webp",
+        "alt": "The SEVEN order counter and menu board",
+        "fit": "cover",
+        "visible": true
+      },
+      {
+        "image": "assets/story-corridor.webp",
+        "small": "assets/story-corridor-phone.webp",
+        "alt": "The SEVEN corridor with red floor lights",
         "fit": "cover",
         "visible": true
       }

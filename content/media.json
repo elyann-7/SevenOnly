@@ -4,38 +4,33 @@
     "delay": 1000,
     "slides": [
       {
-        "image": "assets/story-sign.webp",
+        "image": "assets/story-sign-phone.webp",
         "alt": "The lit SEVEN Burger sign above the plants",
         "visible": true
       },
       {
-        "image": "assets/story-counter.webp",
-        "alt": "The SEVEN order counter and menu board",
+        "image": "assets/story-lounge-phone.webp",
+        "alt": "The SEVEN dining room with red floor lights",
         "visible": true
       },
       {
-        "image": "assets/story-corridor.webp",
-        "alt": "The SEVEN corridor with red floor lights",
-        "visible": true
-      },
-      {
-        "image": "assets/story-dining.webp",
-        "alt": "Inside SEVEN: steel tables, plants and the red ceiling",
-        "visible": true
-      },
-      {
-        "image": "assets/story-booths.webp",
+        "image": "assets/story-booths-phone.webp",
         "alt": "SEVEN booths beside the plant wall",
         "visible": true
       },
       {
-        "image": "assets/story-bench.webp",
+        "image": "assets/story-bench-phone.webp",
         "alt": "The SEVEN bench, tree and steel tables",
         "visible": true
       },
       {
-        "image": "assets/story-lounge.webp",
-        "alt": "The SEVEN dining room with red floor lights",
+        "image": "assets/story-counter-phone.webp",
+        "alt": "The SEVEN order counter and menu board",
+        "visible": true
+      },
+      {
+        "image": "assets/story-corridor-phone.webp",
+        "alt": "The SEVEN corridor with red floor lights",
         "visible": true
       }
     ]
