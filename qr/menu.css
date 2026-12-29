@@ -758,6 +758,8 @@ body.is-welcome:not(.app-ready) .app { display: none; }
 @media (min-width: 980px) { .menu .banner { max-width: max(640px, calc((100svh - 256px) * 2)); margin-inline: auto; } }
 /* Large desktops: the photo is wider than the dishes below it. */
 @media (min-width: 1700px) { .menu .banner { width: min(1400px, calc((100svh - 256px) * 2)); max-width: none; margin-inline: calc((100% - min(1400px, calc((100svh - 256px) * 2))) / 2); } }
+/* No red frame around things you tap (it stays for keyboard users only). */
+html.no-ring :is(:focus, :focus-visible):not(input) { outline: none !important; }
 /* Nothing written over the photos (still read out by screen readers). */
 .menu .banner__text { position: absolute; inset: auto; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .banner__dots { bottom: 12px; padding: 5px 7px; border-radius: 99px; background: rgba(0, 0, 0, .38); }

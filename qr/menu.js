@@ -1,3 +1,6 @@
+document.documentElement.classList.add('no-ring');
+window.addEventListener('keydown', (e) => { if (e.key === 'Tab') document.documentElement.classList.remove('no-ring'); }, true);
+window.addEventListener('pointerdown', () => document.documentElement.classList.add('no-ring'), true);
 /* ==========================================================================
    SEVEN digital menu — behaviour
    ========================================================================== */
