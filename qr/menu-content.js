@@ -438,16 +438,16 @@ window.SEVEN_MENU_PUBLISHED = {
             "ar": "سفن بوبس"
           },
           "description": {
-            "en": "",
-            "ckb": "",
-            "ar": ""
+            "en": "Golden, crispy bites with melted cheese and jalapeño inside.",
+            "ckb": "پارچەی زێڕین و ترسکە، ناوەوەی پەنیری تواوە و هالاپینۆ.",
+            "ar": "قطع ذهبية مقرمشة بداخلها جبن ذائب وهالبينو."
           },
           "ingredients": {
             "en": "",
             "ckb": "",
             "ar": ""
           },
-          "image": "",
+          "image": "../assets/menu-seven-pops.webp",
           "imageFit": "cover",
           "part": "",
           "price": 3500,
@@ -602,9 +602,9 @@ window.SEVEN_MENU_PUBLISHED = {
         {
           "id": "sauce-cheese",
           "name": {
-            "en": "Cheese Sauce",
-            "ckb": "سۆسی پەنیر",
-            "ar": "صلصة الجبن"
+            "en": "Cheddar Cheese",
+            "ckb": "پەنیری چێدەر",
+            "ar": "جبنة شيدر"
           },
           "description": {
             "en": "Smooth, rich and cheesy.",
@@ -1016,6 +1016,84 @@ window.SEVEN_MENU_PUBLISHED = {
       "parts": [],
       "items": [
         {
+          "id": "coca-cola",
+          "name": {
+            "en": "Coca-Cola",
+            "ckb": "کۆکاکۆلا",
+            "ar": "كوكاكولا"
+          },
+          "description": {
+            "en": "",
+            "ckb": "",
+            "ar": ""
+          },
+          "ingredients": {
+            "en": "",
+            "ckb": "",
+            "ar": ""
+          },
+          "image": "../assets/menu-coca-cola.webp",
+          "imageFit": "cover",
+          "part": "",
+          "price": 1000,
+          "options": [],
+          "soldOut": false,
+          "visible": true,
+          "sample": false
+        },
+        {
+          "id": "sprite",
+          "name": {
+            "en": "Sprite",
+            "ckb": "سپرایت",
+            "ar": "سبرايت"
+          },
+          "description": {
+            "en": "",
+            "ckb": "",
+            "ar": ""
+          },
+          "ingredients": {
+            "en": "",
+            "ckb": "",
+            "ar": ""
+          },
+          "image": "../assets/menu-sprite.webp",
+          "imageFit": "cover",
+          "part": "",
+          "price": 1000,
+          "options": [],
+          "soldOut": false,
+          "visible": true,
+          "sample": false
+        },
+        {
+          "id": "fanta",
+          "name": {
+            "en": "Fanta",
+            "ckb": "فانتا",
+            "ar": "فانتا"
+          },
+          "description": {
+            "en": "",
+            "ckb": "",
+            "ar": ""
+          },
+          "ingredients": {
+            "en": "",
+            "ckb": "",
+            "ar": ""
+          },
+          "image": "../assets/menu-fanta.webp",
+          "imageFit": "cover",
+          "part": "",
+          "price": 1000,
+          "options": [],
+          "soldOut": false,
+          "visible": true,
+          "sample": false
+        },
+        {
           "id": "fresh",
           "name": {
             "en": "Fresh",
@@ -1032,36 +1110,10 @@ window.SEVEN_MENU_PUBLISHED = {
             "ckb": "",
             "ar": ""
           },
-          "image": "",
+          "image": "../assets/menu-fresh.webp",
           "imageFit": "cover",
           "part": "",
           "price": 1500,
-          "options": [],
-          "soldOut": false,
-          "visible": true,
-          "sample": false
-        },
-        {
-          "id": "can",
-          "name": {
-            "en": "Can",
-            "ckb": "قوتوو",
-            "ar": "علبة"
-          },
-          "description": {
-            "en": "",
-            "ckb": "",
-            "ar": ""
-          },
-          "ingredients": {
-            "en": "",
-            "ckb": "",
-            "ar": ""
-          },
-          "image": "",
-          "imageFit": "cover",
-          "part": "",
-          "price": 1000,
           "options": [],
           "soldOut": false,
           "visible": true,
