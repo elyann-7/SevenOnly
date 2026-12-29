@@ -52,13 +52,6 @@
         "layout": "cards",
         "columns": 3,
         "visible": true
-      },
-      {
-        "id": "drinks",
-        "name": "Drink",
-        "layout": "cards",
-        "columns": 3,
-        "visible": true
       }
     ],
     "items": [
@@ -418,66 +411,6 @@
         "ingredients": "",
         "price": "",
         "image": "assets/menu-kids-strips-meal.webp",
-        "fit": "cover",
-        "available": true,
-        "visible": true
-      },
-      {
-        "category": "drinks",
-        "name": "Coca-Cola",
-        "tagline": "",
-        "description": "",
-        "ingredients": "",
-        "price": "",
-        "image": "assets/menu-coca-cola.webp",
-        "fit": "cover",
-        "available": true,
-        "visible": true
-      },
-      {
-        "category": "drinks",
-        "name": "Sprite",
-        "tagline": "",
-        "description": "",
-        "ingredients": "",
-        "price": "",
-        "image": "assets/menu-sprite.webp",
-        "fit": "cover",
-        "available": true,
-        "visible": true
-      },
-      {
-        "category": "drinks",
-        "name": "Fanta",
-        "tagline": "",
-        "description": "",
-        "ingredients": "",
-        "price": "",
-        "image": "assets/menu-fanta.webp",
-        "fit": "cover",
-        "available": true,
-        "visible": true
-      },
-      {
-        "category": "drinks",
-        "name": "Fresh",
-        "tagline": "",
-        "description": "",
-        "ingredients": "",
-        "price": "",
-        "image": "assets/menu-fresh.webp",
-        "fit": "cover",
-        "available": true,
-        "visible": true
-      },
-      {
-        "category": "drinks",
-        "name": "Water",
-        "tagline": "",
-        "description": "",
-        "ingredients": "",
-        "price": "",
-        "image": "assets/menu-water.webp",
         "fit": "cover",
         "available": true,
         "visible": true
