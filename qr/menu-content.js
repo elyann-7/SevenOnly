@@ -999,6 +999,32 @@ window.SEVEN_MENU_PUBLISHED = {
           "sample": false
         },
         {
+          "id": "extra-cheese",
+          "name": {
+            "en": "Cheese",
+            "ckb": "پەنیر",
+            "ar": "جبن"
+          },
+          "description": {
+            "en": "",
+            "ckb": "",
+            "ar": ""
+          },
+          "ingredients": {
+            "en": "",
+            "ckb": "",
+            "ar": ""
+          },
+          "image": "../assets/menu-cheese-slices.webp",
+          "imageFit": "cover",
+          "part": "",
+          "price": 500,
+          "options": [],
+          "soldOut": false,
+          "visible": true,
+          "sample": false
+        },
+        {
           "id": "bacon",
           "name": {
             "en": "Bacon",
