@@ -1,6 +1,6 @@
 /* SEVEN QR menu: names, prices, descriptions and photos.
    To change a price: find the dish and edit the number after "price" (8500 = 8,500 IQD).
-   null = "Price coming soon".  "meal": true = shows Make It a Meal.  "soldOut": true = shows Sold out.  "visible": false = hidden. */
+   null = "Price coming soon".  "soldOut": true = shows Sold out.  "visible": false = hidden. */
 window.SEVEN_MENU_PUBLISHED = {
   "version": 2,
   "brand": {
@@ -87,8 +87,7 @@ window.SEVEN_MENU_PUBLISHED = {
           "options": [],
           "soldOut": false,
           "visible": true,
-          "sample": false,
-          "meal": true
+          "sample": false
         },
         {
           "id": "truffle-smash",
@@ -114,8 +113,7 @@ window.SEVEN_MENU_PUBLISHED = {
           "options": [],
           "soldOut": false,
           "visible": true,
-          "sample": false,
-          "meal": true
+          "sample": false
         },
         {
           "id": "smokey-smash",
@@ -141,8 +139,7 @@ window.SEVEN_MENU_PUBLISHED = {
           "options": [],
           "soldOut": false,
           "visible": true,
-          "sample": false,
-          "meal": true
+          "sample": false
         },
         {
           "id": "hot-seven",
@@ -168,8 +165,7 @@ window.SEVEN_MENU_PUBLISHED = {
           "options": [],
           "soldOut": false,
           "visible": true,
-          "sample": false,
-          "meal": true
+          "sample": false
         }
       ]
     },
@@ -208,8 +204,7 @@ window.SEVEN_MENU_PUBLISHED = {
           "options": [],
           "soldOut": false,
           "visible": true,
-          "sample": false,
-          "meal": true
+          "sample": false
         },
         {
           "id": "seven-wrap",
@@ -235,8 +230,7 @@ window.SEVEN_MENU_PUBLISHED = {
           "options": [],
           "soldOut": false,
           "visible": true,
-          "sample": false,
-          "meal": true
+          "sample": false
         },
         {
           "id": "golden-strips",
@@ -884,9 +878,9 @@ window.SEVEN_MENU_PUBLISHED = {
         {
           "id": "mini-seven-beef",
           "name": {
-            "en": "Mini Seven Meal",
-            "ckb": "مینی سێڤن میڵ",
-            "ar": "ميني سفن ميل"
+            "en": "Mini Seven Meal - Beef",
+            "ckb": "مینی سێڤن میڵ - گۆشت",
+            "ar": "ميني سفن ميل - لحم"
           },
           "description": {
             "en": "Little smashed beef burger with melted cheddar, lettuce and ketchup, plus SunQuick or Coca-Cola and a SEVEN toy.",
@@ -910,9 +904,9 @@ window.SEVEN_MENU_PUBLISHED = {
         {
           "id": "mini-seven-chicken",
           "name": {
-            "en": "Mini Seven Meal",
-            "ckb": "مینی سێڤن میڵ",
-            "ar": "ميني سفن ميل"
+            "en": "Mini Seven Meal - Chicken",
+            "ckb": "مینی سێڤن میڵ - مریشک",
+            "ar": "ميني سفن ميل - دجاج"
           },
           "description": {
             "en": "Little crispy chicken sandwich with cheddar and mayo, plus SunQuick or Coca-Cola and a SEVEN toy.",
@@ -936,9 +930,9 @@ window.SEVEN_MENU_PUBLISHED = {
         {
           "id": "mini-seven-strips",
           "name": {
-            "en": "Mini Seven Meal",
-            "ckb": "مینی سێڤن میڵ",
-            "ar": "ميني سفن ميل"
+            "en": "Mini Seven Meal - Strips",
+            "ckb": "مینی سێڤن میڵ - ستریپس",
+            "ar": "ميني سفن ميل - ستربس"
           },
           "description": {
             "en": "Crunchy chicken strips, plus SunQuick or Coca-Cola and a SEVEN toy.",
@@ -972,6 +966,32 @@ window.SEVEN_MENU_PUBLISHED = {
       },
       "parts": [],
       "items": [
+        {
+          "id": "make-it-a-meal",
+          "name": {
+            "en": "Make It a Meal",
+            "ckb": "بیکە بە ژەم",
+            "ar": "اجعلها وجبة"
+          },
+          "description": {
+            "en": "Add fries and a drink.",
+            "ckb": "پەتاتەی سوورکراو و خواردنەوەیەک زیاد بکە.",
+            "ar": "أضف بطاطا مقلية ومشروباً."
+          },
+          "ingredients": {
+            "en": "",
+            "ckb": "",
+            "ar": ""
+          },
+          "image": "../assets/menu-make-it-a-meal.webp",
+          "imageFit": "cover",
+          "part": "",
+          "price": 2750,
+          "options": [],
+          "soldOut": false,
+          "visible": true,
+          "sample": false
+        },
         {
           "id": "patty-cheese",
           "name": {
@@ -1048,32 +1068,6 @@ window.SEVEN_MENU_PUBLISHED = {
           "options": [],
           "soldOut": false,
           "visible": true,
-          "sample": false
-        },
-        {
-          "id": "make-it-a-meal",
-          "name": {
-            "en": "Make It a Meal",
-            "ckb": "بیکە بە ژەم",
-            "ar": "اجعلها وجبة"
-          },
-          "description": {
-            "en": "",
-            "ckb": "",
-            "ar": ""
-          },
-          "ingredients": {
-            "en": "",
-            "ckb": "",
-            "ar": ""
-          },
-          "image": "",
-          "imageFit": "cover",
-          "part": "",
-          "price": 2750,
-          "options": [],
-          "soldOut": false,
-          "visible": false,
           "sample": false
         },
         {

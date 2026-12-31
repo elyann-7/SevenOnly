@@ -92,7 +92,7 @@ window.addEventListener('pointerdown', () => document.documentElement.classList.
     const price = M.priceText(item, content, lang);
     return `<button class="card${item.soldOut ? ' is-sold' : ''}" type="button" data-item="${esc(item.id)}" data-reveal style="--d:${i % 2}">
       <span class="card__media">${media(item, category, { eager })}${item.soldOut ? `<span class="tag tag--sold">${esc(L('soldOut'))}</span>` : ''}${item.sample ? `<span class="tag tag--sample">${esc(L('sample'))}</span>` : ''}</span>
-      <span class="card__info"><span class="card__name">${esc(T(item.name))}${pieces(item)}</span><span class="card__foot"><span class="card__price${price ? '' : ' is-tba'}"><bdi>${esc(price || L('priceTBA'))}</bdi></span></span></span>${mealStrip(item)}
+      <span class="card__info"><span class="card__name">${esc(T(item.name))}${pieces(item)}</span>${T(item.description) ? `<span class="card__desc">${esc(T(item.description))}</span>` : ""}<span class="card__foot"><span class="card__price${price ? '' : ' is-tba'}"><bdi>${esc(price || L('priceTBA'))}</bdi></span></span></span>${mealStrip(item)}
     </button>`;
   };
 
