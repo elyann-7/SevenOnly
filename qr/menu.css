@@ -795,3 +795,7 @@ html.no-ring :is(:focus, :focus-visible):not(input) { outline: none !important; 
 .meal[aria-checked="true"] .meal__switch { background: rgba(255, 255, 255, .35); }
 .meal[aria-checked="true"] .meal__switch::after { inset-inline-start: 23px; }
 .sheet__price small { margin-inline-start: 10px; color: var(--muted); font-size: .82rem; font-weight: 500; }
+
+/* Number of pieces: small and gray after the name. */
+.pcs { color: #8d867d; font-family: Inter, system-ui, sans-serif; font-size: .78em; font-weight: 500; letter-spacing: 0; white-space: nowrap; }
+.sheet__title .pcs { font-size: .5em; vertical-align: .12em; }

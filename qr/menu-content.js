@@ -83,7 +83,7 @@ window.SEVEN_MENU_PUBLISHED = {
           "image": "../assets/menu-classic-burger.webp",
           "imageFit": "cover",
           "part": "",
-          "price": 8500,
+          "price": 8750,
           "options": [],
           "soldOut": false,
           "visible": true,
@@ -110,7 +110,7 @@ window.SEVEN_MENU_PUBLISHED = {
           "image": "../assets/menu-truffle-burger.webp",
           "imageFit": "cover",
           "part": "",
-          "price": 9500,
+          "price": 9750,
           "options": [],
           "soldOut": false,
           "visible": true,
@@ -137,7 +137,7 @@ window.SEVEN_MENU_PUBLISHED = {
           "image": "../assets/menu-bbq-burger.webp",
           "imageFit": "cover",
           "part": "",
-          "price": 8500,
+          "price": 8750,
           "options": [],
           "soldOut": false,
           "visible": true,
@@ -164,7 +164,7 @@ window.SEVEN_MENU_PUBLISHED = {
           "image": "../assets/menu-spicy-burger.webp",
           "imageFit": "cover",
           "part": "",
-          "price": 8500,
+          "price": 8750,
           "options": [],
           "soldOut": false,
           "visible": true,
@@ -262,7 +262,8 @@ window.SEVEN_MENU_PUBLISHED = {
           "options": [],
           "soldOut": false,
           "visible": true,
-          "sample": false
+          "sample": false,
+          "pieces": 5
         }
       ]
     },
@@ -301,7 +302,8 @@ window.SEVEN_MENU_PUBLISHED = {
           "options": [],
           "soldOut": false,
           "visible": true,
-          "sample": false
+          "sample": false,
+          "pieces": 5
         },
         {
           "id": "wings-bbq",
@@ -327,7 +329,8 @@ window.SEVEN_MENU_PUBLISHED = {
           "options": [],
           "soldOut": false,
           "visible": true,
-          "sample": false
+          "sample": false,
+          "pieces": 5
         },
         {
           "id": "wings-honey-mustard",
@@ -353,7 +356,8 @@ window.SEVEN_MENU_PUBLISHED = {
           "options": [],
           "soldOut": false,
           "visible": true,
-          "sample": false
+          "sample": false,
+          "pieces": 5
         }
       ]
     },
@@ -421,6 +425,32 @@ window.SEVEN_MENU_PUBLISHED = {
           "sample": false
         },
         {
+          "id": "twister-fries",
+          "name": {
+            "en": "Twister Fries",
+            "ckb": "تویستەر فرایز",
+            "ar": "تويستر فرايز"
+          },
+          "description": {
+            "en": "Golden, crispy curly fries.",
+            "ckb": "پەتاتەی لوولی زێڕین و ترسکە.",
+            "ar": "بطاطا حلزونية ذهبية ومقرمشة."
+          },
+          "ingredients": {
+            "en": "",
+            "ckb": "",
+            "ar": ""
+          },
+          "image": "../assets/menu-twister-fries.webp",
+          "imageFit": "cover",
+          "part": "",
+          "price": 3500,
+          "options": [],
+          "soldOut": false,
+          "visible": true,
+          "sample": false
+        },
+        {
           "id": "onion-rings",
           "name": {
             "en": "Onion Rings",
@@ -444,7 +474,8 @@ window.SEVEN_MENU_PUBLISHED = {
           "options": [],
           "soldOut": false,
           "visible": true,
-          "sample": false
+          "sample": false,
+          "pieces": 6
         },
         {
           "id": "seven-pops",
@@ -463,14 +494,15 @@ window.SEVEN_MENU_PUBLISHED = {
             "ckb": "",
             "ar": ""
           },
-          "image": "../assets/menu-seven-pops.webp",
+          "image": "../assets/menu-seven-pops-cup.webp",
           "imageFit": "cover",
           "part": "",
-          "price": 3500,
+          "price": 4750,
           "options": [],
           "soldOut": false,
           "visible": true,
-          "sample": false
+          "sample": false,
+          "pieces": 5
         }
       ]
     },
@@ -700,7 +732,7 @@ window.SEVEN_MENU_PUBLISHED = {
           "image": "../assets/menu-ice-cream.webp",
           "imageFit": "cover",
           "part": "",
-          "price": 1500,
+          "price": 1750,
           "options": [],
           "soldOut": false,
           "visible": true,
@@ -726,7 +758,7 @@ window.SEVEN_MENU_PUBLISHED = {
           "image": "../assets/menu-vanilla-shake.webp",
           "imageFit": "cover",
           "part": "",
-          "price": 4000,
+          "price": 4500,
           "options": [],
           "soldOut": false,
           "visible": true,
@@ -752,7 +784,7 @@ window.SEVEN_MENU_PUBLISHED = {
           "image": "../assets/menu-lotus-shake.webp",
           "imageFit": "cover",
           "part": "",
-          "price": 4000,
+          "price": 4500,
           "options": [],
           "soldOut": false,
           "visible": true,
@@ -778,7 +810,7 @@ window.SEVEN_MENU_PUBLISHED = {
           "image": "../assets/menu-oreo-shake.webp",
           "imageFit": "cover",
           "part": "",
-          "price": 4000,
+          "price": 4500,
           "options": [],
           "soldOut": false,
           "visible": true,
@@ -792,9 +824,9 @@ window.SEVEN_MENU_PUBLISHED = {
             "ar": "كوكي كلاود"
           },
           "description": {
-            "en": "Warm, melty chocolate Sevenkies on cold vanilla ice cream. Hot, cold and sweet in every bite.",
-            "ckb": "سێڤنکیزی چوکلێتی گەرم و تواوە لەسەر ئایس کرێمی ساردی ڤانیلا. گەرم، سارد و شیرین لە هەر پارووێکدا.",
-            "ar": "سفنكيز شوكولاتة دافئة وذائبة على آيس كريم فانيلا بارد. ساخن وبارد وحلو في كل لقمة."
+            "en": "Warm, melty chocolate cookie on cold vanilla ice cream. Hot, cold and sweet in every bite.",
+            "ckb": "کوکی چوکلێتی گەرم و تواوە لەسەر ئایس کرێمی ساردی ڤانیلا. گەرم، سارد و شیرین لە هەر پارووێکدا.",
+            "ar": "كوكي شوكولاتة دافئة وذائبة على آيس كريم فانيلا بارد. ساخن وبارد وحلو في كل لقمة."
           },
           "ingredients": {
             "en": "",
@@ -813,9 +845,9 @@ window.SEVEN_MENU_PUBLISHED = {
         {
           "id": "sevenkies",
           "name": {
-            "en": "Sevenkies",
-            "ckb": "سێڤنکیز",
-            "ar": "سفنكيز"
+            "en": "Cookie",
+            "ckb": "کوکی",
+            "ar": "كوكي"
           },
           "description": {
             "en": "Warm, melty and chocolatey, rich and sweet.",
@@ -830,7 +862,7 @@ window.SEVEN_MENU_PUBLISHED = {
           "image": "../assets/menu-sevenkies.webp",
           "imageFit": "cover",
           "part": "",
-          "price": 3000,
+          "price": 3500,
           "options": [],
           "soldOut": false,
           "visible": true,
@@ -957,10 +989,36 @@ window.SEVEN_MENU_PUBLISHED = {
             "ckb": "",
             "ar": ""
           },
-          "image": "",
+          "image": "../assets/menu-patty-cheese.webp",
           "imageFit": "cover",
           "part": "",
           "price": 2750,
+          "options": [],
+          "soldOut": false,
+          "visible": true,
+          "sample": false
+        },
+        {
+          "id": "bacon",
+          "name": {
+            "en": "Bacon",
+            "ckb": "بەیکن",
+            "ar": "بيكن"
+          },
+          "description": {
+            "en": "",
+            "ckb": "",
+            "ar": ""
+          },
+          "ingredients": {
+            "en": "",
+            "ckb": "",
+            "ar": ""
+          },
+          "image": "../assets/menu-bacon.webp",
+          "imageFit": "cover",
+          "part": "",
+          "price": 1000,
           "options": [],
           "soldOut": false,
           "visible": true,
@@ -1129,7 +1187,7 @@ window.SEVEN_MENU_PUBLISHED = {
           "image": "../assets/menu-fresh.webp",
           "imageFit": "cover",
           "part": "",
-          "price": 1500,
+          "price": 2000,
           "options": [],
           "soldOut": false,
           "visible": true,
@@ -1155,7 +1213,7 @@ window.SEVEN_MENU_PUBLISHED = {
           "image": "../assets/menu-water.webp",
           "imageFit": "cover",
           "part": "",
-          "price": 750,
+          "price": 500,
           "options": [],
           "soldOut": false,
           "visible": true,
