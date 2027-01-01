@@ -314,7 +314,7 @@
         "description": "Warm, melty chocolate Sevenkies on cold vanilla ice cream. Hot, cold and sweet in every bite.",
         "ingredients": "",
         "price": "",
-        "image": "assets/menu-sevenkies-on-ice-cream.webp",
+        "image": "assets/menu-cookie-cloud.webp",
         "fit": "cover",
         "available": true,
         "visible": true
@@ -326,7 +326,7 @@
         "description": "Warm, melty and chocolatey, rich and sweet.",
         "ingredients": "",
         "price": "",
-        "image": "assets/menu-sevenkies.webp",
+        "image": "assets/menu-cookie-real.webp",
         "fit": "cover",
         "available": true,
         "visible": true
