@@ -827,7 +827,7 @@ window.SEVEN_MENU_PUBLISHED = {
             "ckb": "",
             "ar": ""
           },
-          "image": "../assets/menu-sevenkies-on-ice-cream.webp",
+          "image": "../assets/menu-cookie-cloud.webp",
           "imageFit": "cover",
           "part": "",
           "price": 5000,
@@ -853,7 +853,7 @@ window.SEVEN_MENU_PUBLISHED = {
             "ckb": "",
             "ar": ""
           },
-          "image": "../assets/menu-sevenkies.webp",
+          "image": "../assets/menu-cookie-real.webp",
           "imageFit": "cover",
           "part": "",
           "price": 3500,

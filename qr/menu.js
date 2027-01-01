@@ -144,7 +144,7 @@ window.addEventListener('pointerdown', () => document.documentElement.classList.
     const photos = bannerPhotos();
     const many = photos.length > 1;
     const slides = photos.length
-      ? photos.concat(many ? [photos[0]] : []).map((src, i) => `<div class="banner__slide"${i >= photos.length ? ' aria-hidden="true"' : ''}><img src="${esc(src)}" alt="" decoding="async" draggable="false"${i === 0 ? ' fetchpriority="high"' : ''}></div>`).join('')
+      ? (many ? [photos[photos.length - 1], ...photos, photos[0], photos[1]] : photos).map((src, i) => `<div class="banner__slide"${many && (i < 1 || i > photos.length) ? ' aria-hidden="true"' : ''}><img src="${esc(src)}" alt="" decoding="async" draggable="false"${i === 0 ? ' fetchpriority="high"' : ''}></div>`).join('')
       : `<div class="banner__slide banner__slide--empty" aria-hidden="true"><span class="banner__bars"><i></i><i></i><i></i><i></i></span></div>`;
     const dots = many ? `<div class="banner__dots" aria-hidden="true">${photos.map((_, i) => `<i${i === 0 ? ' class="is-on"' : ''}></i>`).join('')}</div>` : '';
     return `<figure class="banner${photos.length ? '' : ' is-empty'}${many ? ' is-slider' : ''}" data-reveal><div class="banner__track">${slides}</div><figcaption class="banner__text">${T(b.title) ? `<h2 class="banner__title">${esc(T(b.title))}</h2>` : ''}${bannerSub(b) ? `<p class="banner__sub">${esc(bannerSub(b))}</p>` : ''}</figcaption>${dots}</figure>`;
@@ -159,10 +159,12 @@ window.addEventListener('pointerdown', () => document.documentElement.classList.
     const count = dots.length;                 // real photos; the track also has a copy of the first one at the end
     const delay = Math.max(1, Math.min(15, Number((content.banner || {}).seconds) || 1)) * 1000;
     let index = 0, timer = 0, visible = true, dragging = false, startX = 0, startY = 0, dx = 0, width = 1, axis = '';
+    // The photo in use sits in the middle; on wide screens its neighbours fill the sides (one copy waits before the first photo).
+    const at = (i, px = 0) => `translate3d(calc(50% - var(--sw) / 2 - ${i + 1} * (var(--sw) + var(--sg)) + ${px}px), 0, 0)`;
     const set = (i, animate = true) => {
       index = i;
       track.style.transition = animate && !reduceMotion.matches ? '' : 'none';
-      track.style.transform = `translate3d(${-i * 100}%, 0, 0)`;
+      track.style.transform = at(i);
       dots.forEach((d, k) => d.classList.toggle('is-on', k === ((i % count) + count) % count));
     };
     // The timer after each slide is a safety net, so the slider can never stay stuck.
@@ -183,7 +185,7 @@ window.addEventListener('pointerdown', () => document.documentElement.classList.
     // Swipe
     const down = (e) => {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
-      dragging = true; axis = ''; dx = 0; startX = e.clientX; startY = e.clientY; width = fig.clientWidth || 1;
+      dragging = true; axis = ''; dx = 0; startX = e.clientX; startY = e.clientY; width = track.children[0].offsetWidth || 1;
       clearTimeout(timer);
       if (index >= count) set(0, false);
     };
@@ -196,7 +198,7 @@ window.addEventListener('pointerdown', () => document.documentElement.classList.
       // Swiping back from the first photo shows the last one (the copy at the end is used).
       if (index === 0 && dx > 0) { index = count; }
       track.style.transition = 'none';
-      track.style.transform = `translate3d(calc(${-index * 100}% + ${dx}px), 0, 0)`;
+      track.style.transform = at(index, dx);
     };
     const up = () => {
       if (!dragging) return;
@@ -224,6 +226,33 @@ window.addEventListener('pointerdown', () => document.documentElement.classList.
     stopBanner = () => { clearTimeout(timer); io?.disconnect(); document.removeEventListener('visibilitychange', onVis); track.removeEventListener('transitionend', onEnd); };
   };
 
+  /* Dishes always fill the whole row, on any screen: the number per row follows the
+     screen and the number of dishes, so there is never an empty place beside them. */
+  const layoutGrids = () => {
+    const css = getComputedStyle(document.documentElement);
+    const gap = parseFloat(css.getPropertyValue('--gap')) || 10, side = parseFloat(css.getPropertyValue('--gutter')) || 14;
+    const W = document.documentElement.clientWidth - side * 2;
+    const fit = W < 600 ? 2 : Math.max(3, Math.floor((W + gap) / ((W < 950 ? 176 : 200) + gap)));
+    $$('.grid', el.sections).forEach((grid) => {
+      const cards = [...grid.children], n = cards.length;
+      const rows = Math.ceil(n / fit);
+      let left = n, i = 0;
+      const most = Math.ceil(n / rows);
+      for (let r = rows; r > 0; r--) {
+        const k = W < 600 ? Math.min(2, left) : Math.ceil(left / r);
+        const w = (W - gap * (k - 1)) / k;
+        for (let c = 0; c < k; c++, i++) {
+          const el2 = cards[i];
+          el2.style.setProperty('--k', k);
+          // Wide places show the photo beside the text.
+          el2.classList.toggle('card--row', w >= 540 || (n > 1 && k < most && w >= ((W - gap * (most - 1)) / most) * 1.4) || (W < 600 && k === 1));
+          el2.classList.toggle('card--big', w >= 400);
+        }
+        left -= k;
+      }
+    });
+  };
+
   const renderMenu = () => {
     const cats = categories();
     itemIndex.clear();
@@ -246,6 +275,7 @@ window.addEventListener('pointerdown', () => document.documentElement.classList.
       </section>`;
     }).join('') : `<div class="empty">${M.icon('plate')}<p>—</p></div>`;
     sectionsCache = $$('.section', el.sections);
+    layoutGrids();
     paintStats();
     activeId = null;
     spy(true);
@@ -311,22 +341,31 @@ window.addEventListener('pointerdown', () => document.documentElement.classList.
     const track = el.catsTrack;
     const t = track.getBoundingClientRect(), c = chip.getBoundingClientRect();
     const delta = (c.left + c.width / 2) - (t.left + t.width / 2);
-    if (track.classList.contains('is-fitting')) return;
+    if (track.classList.contains('is-fitting') || (!spyLock && performance.now() - stripTouched < 1500)) return;   // never pulls the bar away from a finger
     if (Math.abs(delta) > 1) track.scrollBy({ left: delta, behavior: smooth && !reduceMotion.matches ? 'smooth' : 'auto' });
   };
+  // A soft fade shows on the side where more categories are waiting (follows the language direction).
+  const stripEdges = () => {
+    const track = el.catsTrack, room = track.scrollWidth - track.clientWidth, x = Math.abs(track.scrollLeft);
+    el.cats.classList.toggle('more-before', room > 4 && x > 6);
+    el.cats.classList.toggle('more-after', room > 4 && x < room - 6);
+  };
+  let stripTouched = 0;
   // Extra space at both ends of the strip so even the first and last category can sit in the centre.
   const padStrip = () => {
     const track = el.catsTrack;
     const chips = [...track.querySelectorAll('.cat')];
     if (!chips.length) return;
     const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    track.classList.remove('is-fitting');
     const rowWidth = chips.reduce((w, c) => w + c.offsetWidth, 0) + gap * (chips.length - 1);
     // Everything fits: the whole row sits in the middle and nothing slides.
     // Too many to fit: extra space at both ends so the selected one can slide to the centre.
     const fits = rowWidth + 16 <= track.clientWidth;
     track.classList.toggle('is-fitting', fits);
-    track.style.setProperty('--strip-pad', fits ? '8px' : `${Math.max(8, (track.clientWidth - chips[0].offsetWidth) / 2)}px`);
+    track.style.setProperty('--strip-pad', fits ? '8px' : '10px');
     if (fits) track.scrollLeft = 0;
+    stripEdges();
   };
   const setActive = (id, { smooth = true } = {}) => {
     if (id === activeId) return;
@@ -349,8 +388,9 @@ window.addEventListener('pointerdown', () => document.documentElement.classList.
     if (!section || section.hidden) return;
     measure();
     const top = section.getBoundingClientRect().top + window.scrollY - stickyH + 1;
+    stripTouched = 0; spyLock = true;
     setActive(id);
-    spyLock = true;
+    centerChip($(`.cat[data-cat="${CSS.escape(id)}"]`, el.catsTrack));
     const release = () => { spyLock = false; window.removeEventListener('scrollend', release); clearTimeout(timer); };
     const timer = setTimeout(release, 1100);
     window.addEventListener('scrollend', release, { once: true });
@@ -657,6 +697,20 @@ window.addEventListener('pointerdown', () => document.documentElement.classList.
 
   /* ---------------- events ---------------- */
   el.langbar.addEventListener('click', (e) => { const b = e.target.closest('[data-lang]'); if (b) setLang(b.dataset.lang); });
+  // Category bar: swipe with a finger, or drag with the mouse on a small window.
+  const strip = el.catsTrack;
+  let grab = null, dragged = false;
+  strip.addEventListener('scroll', stripEdges, { passive: true });
+  ['touchstart', 'touchmove', 'wheel'].forEach((n) => strip.addEventListener(n, () => { stripTouched = performance.now(); }, { passive: true }));
+  strip.addEventListener('pointerdown', (e) => { dragged = false; if (e.pointerType === 'mouse' && e.button === 0) grab = { x: e.clientX, left: strip.scrollLeft }; });
+  addEventListener('pointermove', (e) => {
+    if (!grab) return;
+    const d = e.clientX - grab.x;
+    if (Math.abs(d) > 5) { dragged = true; stripTouched = performance.now(); }
+    if (dragged) strip.scrollLeft = grab.left - d;
+  });
+  addEventListener('pointerup', () => { grab = null; });
+  strip.addEventListener('click', (e) => { if (dragged) { e.stopImmediatePropagation(); e.preventDefault(); dragged = false; } }, true);
   el.catsTrack.addEventListener('click', (e) => { const b = e.target.closest('[data-cat]'); if (b) goToCategory(b.dataset.cat); });
   el.overviewList.addEventListener('click', (e) => {
     const b = e.target.closest('[data-cat]');
@@ -702,7 +756,7 @@ window.addEventListener('pointerdown', () => document.documentElement.classList.
 
   window.addEventListener('scroll', onScroll, { passive: true });
   let resizeFrame = 0;
-  window.addEventListener('resize', () => { cancelAnimationFrame(resizeFrame); resizeFrame = requestAnimationFrame(() => { measure(); padStrip(); activeId = null; spy(true); }); });
+  window.addEventListener('resize', () => { cancelAnimationFrame(resizeFrame); resizeFrame = requestAnimationFrame(() => { layoutGrids(); measure(); padStrip(); activeId = null; spy(true); }); });
   if (document.fonts?.ready) document.fonts.ready.then(() => { measure(); spy(true); });
 
   // Live preview: the admin dashboard's changes appear here instantly (preview mode only).
