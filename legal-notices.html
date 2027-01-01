@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: https:; font-src 'self'; connect-src 'self'; frame-src https://www.google.com https://maps.google.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self' mailto:">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: https:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; frame-src https://www.google.com https://maps.google.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self' mailto:">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="description" content="Legal notices for the SEVEN Burger website.">
   <link rel="canonical" href="https://sevenonly.com/legal-notices.html">
@@ -127,7 +127,7 @@
       <p>The Site does not send newsletters or commercial offers. If we ever contact you with offers, we will only do so with your agreement, and you can ask us to stop at any time by writing to <a href="mailto:info@sevenonly.com">info@sevenonly.com</a>.</p>
 
       <h2>Article 13 – Cookies</h2>
-      <p>The Site itself does not set cookies and does not use analytics or advertising trackers. The embedded Google map may set Google’s own cookies. Full details are in our <a href="cookies.html">Cookie Policy</a>.</p>
+      <p>The Site itself does not set cookies and does not use advertising trackers. It counts visits with Cloudflare Web Analytics, which works without cookies. The embedded Google map may set Google’s own cookies. Full details are in our <a href="cookies.html">Cookie Policy</a>.</p>
 
       <h2>Article 14 – Product Photographs</h2>
       <p>Photographs of our products are for illustration only and are not contractual. The food served may look slightly different.</p>
@@ -137,7 +137,7 @@
 
       <h2>Article 16 – Contact Us</h2>
       <p>For any question about our products or the Site, contact us at <a href="mailto:info@sevenonly.com">info@sevenonly.com</a> or <a href="tel:+9647701525140">+964 770 152 5140</a>.</p>
-      <p class="legal__updated">Last updated: 15 October 2026</p>
+      <p class="legal__updated">Last updated: 1 January 2027</p>
       <nav class="legal__see-also" aria-label="Legal pages"><a href="legal-notices.html">Legal Notices</a><a href="terms.html">Terms &amp; Conditions</a><a href="cookies.html">Cookie Policy</a></nav>
     </article>
   </main>
@@ -162,5 +162,6 @@
   </footer>
   <script src="content/content-bundle.js?v=103"></script>
   <script src="site-config.js?v=103" data-then="script.js?v=103 scenes.js?v=103"></script>
+  <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "28e16b2975ac480bacfd0bee88580b7f"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

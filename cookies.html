@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: https:; font-src 'self'; connect-src 'self'; frame-src https://www.google.com https://maps.google.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self' mailto:">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: https:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; frame-src https://www.google.com https://maps.google.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self' mailto:">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="description" content="Cookie policy of the SEVEN Burger website.">
   <link rel="canonical" href="https://sevenonly.com/cookies.html">
@@ -65,7 +65,7 @@
     <article class="legal">
       <h2>1. Use of Cookies</h2>
       <p>A cookie is a small file that a website stores in your browser on your computer, phone or tablet, and which can be read again on a later visit.</p>
-      <p><strong>This website does not set any cookies of its own.</strong> It does not use analytics, advertising or tracking tools, and it does not build profiles of visitors.</p>
+      <p><strong>This website does not set any cookies of its own.</strong> It does not use advertising or tracking tools, and it does not build profiles of visitors. It only counts visits, without cookies, as explained below.</p>
 
       <h2>2. Consent</h2>
       <p>Because the Site does not use tracking or advertising cookies, it does not show a cookie banner. If we ever add such cookies, we will ask for your consent first and update this policy.</p>
@@ -78,6 +78,7 @@
         <li><strong>Photo slider position</strong>: remembers which photo you were viewing during this visit (deleted when you close the tab).</li>
       </ul>
       <p><strong>Audience measurement, tracking and advertising cookies:</strong> none are used.</p>
+      <p><strong>Visit statistics (no cookies):</strong> we use Cloudflare Web Analytics to see how many visits the Site and the digital menu receive, which pages are opened and how fast they load. It does not set cookies. When a page opens, Cloudflare receives technical information such as your IP address, browser type and the page visited. See the <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare Privacy Policy</a>.</p>
       <p><strong>Third-party cookies from embedded content:</strong> see the list below.</p>
       <p><strong>Social media:</strong> our Instagram, TikTok, Facebook and YouTube icons are simple links. No social-network code is loaded on the Site until you click one and leave for that network.</p>
 
@@ -104,7 +105,7 @@
 
       <h2>7. Notes</h2>
       <p>We will update this policy whenever the Site or the rules change. Please check this page for the latest version. For any question, contact us at <a href="mailto:info@sevenonly.com">info@sevenonly.com</a>.</p>
-      <p class="legal__updated">Last updated: 15 October 2026</p>
+      <p class="legal__updated">Last updated: 1 January 2027</p>
       <nav class="legal__see-also" aria-label="Legal pages"><a href="legal-notices.html">Legal Notices</a><a href="terms.html">Terms &amp; Conditions</a><a href="cookies.html">Cookie Policy</a></nav>
     </article>
   </main>
@@ -129,5 +130,6 @@
   </footer>
   <script src="content/content-bundle.js?v=103"></script>
   <script src="site-config.js?v=103" data-then="script.js?v=103 scenes.js?v=103"></script>
+  <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "28e16b2975ac480bacfd0bee88580b7f"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
